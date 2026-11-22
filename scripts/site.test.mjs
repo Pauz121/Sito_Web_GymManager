@@ -13,7 +13,7 @@ function domNode() {
   return { textContent: '—', hidden: true, attrs: { 'aria-disabled': 'true' }, setAttribute(k, v) { this.attrs[k] = v; }, removeAttribute(k) { delete this.attrs[k]; }, querySelector() { return this.link || null; } };
 }
 async function browserMock(response, { home = false } = {}) {
-  const nodes = Object.fromEntries(['release-version', 'release-date', 'release-asset', 'download-link', 'release-status', 'release-fallback'].map(k => [k, domNode()]));
+  const nodes = Object.fromEntries(['release-version', 'release-date', 'release-asset', 'download-link', 'release-status', 'release-fallback', 'mac-download-link', 'mac-release-status'].map(k => [k, domNode()]));
   nodes['release-fallback'].link = {};
   let calls = 0;
   const document = {

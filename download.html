@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Scarica GymManager</title>
-  <meta name="description" content="Scarica automaticamente l'ultima release stabile di GymManager Desktop per Windows e segui la guida di installazione.">
+  <meta name="description" content="Scarica l'ultima release stabile di GymManager Desktop per Windows e Mac e segui la guida di installazione.">
   <meta property="og:title" content="Scarica GymManager">
-  <meta property="og:description" content="Ultima release stabile e installer Windows ufficiale di GymManager Desktop.">
+  <meta property="og:description" content="Ultima release stabile e installer ufficiali Windows e Mac di GymManager Desktop.">
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#18181b">
   <link rel="icon" href="assets/brand/favicon.png" type="image/png">
@@ -40,22 +40,31 @@
           <p>L'installer viene selezionato automaticamente dall'ultima release stabile pubblicata. Non devi cercare tra i file tecnici.</p>
           <div class="release-data" aria-label="Informazioni release">
             <div><small>Versione</small><strong>v<span data-release-version>—</span></strong></div>
-            <div><small>Sistema</small><strong>Windows · x64</strong></div>
+            <div><small>Sistemi</small><strong>Windows · Mac</strong></div>
             <div><small>Aggiornata</small><strong data-release-date>—</strong></div>
           </div>
-          <a class="button button--primary" data-download-link data-loading aria-disabled="true">Scarica per Windows</a>
-          <p class="download-status" data-release-status aria-live="polite">Verifica dell'ultima release…</p>
+          <a class="button button--primary" data-download-link data-loading aria-disabled="true" aria-describedby="windows-release-status">Scarica per Windows</a>
+          <p class="download-status" id="windows-release-status" data-release-status role="status">Verifica installer Windows…</p>
+          <a class="button button--secondary" data-mac-download-link data-loading aria-disabled="true" aria-describedby="mac-release-status">Scarica per Mac</a>
+          <p class="download-status" id="mac-release-status" data-mac-release-status role="status">Verifica installer Mac…</p>
           <p class="release-fallback" data-release-fallback hidden>Non riesco a verificare la release in tempo reale. Come alternativa puoi <a href="https://github.com/Pauz121/GymManager_relase/releases/latest" target="_blank" rel="noopener noreferrer">aprire la release ufficiale in una nuova scheda</a>.</p>
         </article>
 
         <div class="install-panel reveal">
           <span class="eyebrow">Come installare</span>
-          <h2>Quattro passaggi, poi sei nel tuo workspace.</h2>
+          <h2>Il tuo workspace, su Windows e Mac.</h2>
+          <h3>Windows</h3>
           <div class="steps">
             <article><div><h3>Scarica GymManager</h3><p>Usa il pulsante: riceverai il file setup della release stabile più recente.</p></div></article>
             <article><div><h3>Apri l'installer</h3><p>Avvia <span data-release-asset>il file installer appena scaricato</span> dalla cartella Download.</p></div></article>
             <article><div><h3>Completa l'installazione</h3><p>Segui i passaggi mostrati da Windows e attendi la conclusione.</p></div></article>
             <article><div><h3>Accedi come Trainer</h3><p>Apri GymManager e utilizza il tuo account Trainer abilitato.</p></div></article>
+          </div>
+          <h3>Mac · Intel e Apple Silicon</h3>
+          <div class="steps">
+            <article><div><h3>Scarica il DMG per Mac</h3><p>Un solo installer universale per entrambe le architetture.</p></div></article>
+            <article><div><h3>Apri il DMG</h3><p>Trascina GymManager nella cartella Applicazioni, poi aprilo e accedi con il tuo account Trainer.</p></div></article>
+            <article><div><h3>Verifica la provenienza</h3><p>Questa versione usa una firma locale ad hoc e non è notarizzata da Apple. macOS può richiedere una conferma o bloccarla: verifica il file e contatta il supporto se necessario, senza disattivare le protezioni.</p></div></article>
           </div>
         </div>
       </div>
@@ -63,7 +72,7 @@
 
     <section class="section section--compact section--dark">
       <div class="container">
-        <div class="section-heading reveal"><span class="eyebrow">Aggiornamenti</span><h2>La versione nuova arriva senza cambiare questo sito.</h2><p>La pagina interroga la release stabile più recente, ignora draft e prerelease e sceglie l'installer Windows destinato all'utente. I file di firma e i metadati dell'updater non vengono proposti come download principale.</p></div>
+        <div class="section-heading reveal"><span class="eyebrow">Aggiornamenti</span><h2>La versione nuova arriva senza cambiare questo sito.</h2><p>La pagina legge la release stabile più recente e propone separatamente l'installer Windows e il DMG universale Mac, quando presenti. Draft, prerelease, file di firma e metadati updater non sono installer.</p></div>
         <div class="info-boxes">
           <article class="info-box reveal"><h3>Download sempre aggiornato</h3><p>Versione, data e collegamento vengono letti dalla release pubblica al caricamento della pagina. Nessun token GitHub è presente nel browser.</p></article>
           <article class="info-box reveal"><h3>Aggiornamenti dall'app</h3><p>Una volta installato, GymManager può verificare la presenza di nuove versioni attraverso il sistema di aggiornamento configurato nel client Desktop.</p></article>

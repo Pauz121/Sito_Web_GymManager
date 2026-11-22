@@ -20,6 +20,14 @@
       .sort(function (a, b) { return b.score - a.score; })[0]?.asset || null;
   }
 
+  function selectMacInstaller(assets) {
+    // The release job builds one universal DMG. Never offer an Intel-only or
+    // ARM-only image as compatible with both kinds of Mac.
+    return (Array.isArray(assets) ? assets : []).find(function (asset) {
+      return /(?:^|[_-])universal\.dmg$/i.test(String(asset && asset.name || '')) && asset.browser_download_url;
+    }) || null;
+  }
+
   function normalizeVersion(tag) {
     return String(tag || '').replace(/^desktop-v/i, '').replace(/^v/i, '') || '—';
   }
@@ -34,12 +42,15 @@
   function parseStableRelease(release) {
     if (!release || release.draft || release.prerelease) throw new Error('La release restituita non è stabile.');
     var installer = selectWindowsInstaller(release.assets);
-    if (!installer) throw new Error('Installer Windows non trovato nella release stabile.');
+    var macInstaller = selectMacInstaller(release.assets);
+    if (!installer && !macInstaller) throw new Error('Nessun installer supportato nella release stabile.');
     return {
       version: normalizeVersion(release.tag_name),
       date: formatDate(release.published_at || release.created_at),
-      downloadUrl: installer.browser_download_url,
-      assetName: installer.name,
+      downloadUrl: installer?.browser_download_url || null,
+      assetName: installer?.name || null,
+      macDownloadUrl: macInstaller?.browser_download_url || null,
+      macAssetName: macInstaller?.name || null,
       releaseUrl: release.html_url || RELEASES_URL
     };
   }
@@ -47,13 +58,30 @@
   function updatePage(data) {
     document.querySelectorAll('[data-release-version]').forEach(function (node) { node.textContent = data.version; });
     document.querySelectorAll('[data-release-date]').forEach(function (node) { node.textContent = data.date; });
-    document.querySelectorAll('[data-release-asset]').forEach(function (node) { node.textContent = data.assetName; });
+    document.querySelectorAll('[data-release-asset]').forEach(function (node) { node.textContent = data.assetName || "l'installer Windows"; });
     document.querySelectorAll('[data-download-link]').forEach(function (link) {
-      link.href = data.downloadUrl;
-      link.removeAttribute('aria-disabled');
+      if (data.downloadUrl) {
+        link.href = data.downloadUrl;
+        link.removeAttribute('aria-disabled');
+      } else {
+        link.removeAttribute('href');
+        link.setAttribute('aria-disabled', 'true');
+      }
       link.removeAttribute('data-loading');
     });
-    document.querySelectorAll('[data-release-status]').forEach(function (node) { node.textContent = 'Ultima release stabile verificata'; });
+    document.querySelectorAll('[data-mac-download-link]').forEach(function (link) {
+      if (data.macDownloadUrl) {
+        link.href = data.macDownloadUrl;
+        link.removeAttribute('aria-disabled');
+      } else {
+        link.removeAttribute('href');
+        link.setAttribute('aria-disabled', 'true');
+      }
+      link.removeAttribute('data-loading');
+    });
+    document.querySelectorAll('[data-release-status]').forEach(function (node) { node.textContent = data.downloadUrl ? 'Installer Windows disponibile' : 'Windows non disponibile per questa release'; });
+    document.querySelectorAll('[data-mac-release-status]').forEach(function (node) { node.textContent = data.macDownloadUrl ? 'Mac Intel e Apple Silicon · non notarizzato da Apple' : 'Mac non ancora disponibile per questa release'; });
+    document.querySelectorAll('[data-release-fallback]').forEach(function (node) { node.hidden = true; });
   }
 
   function showFallback() {
@@ -63,7 +91,13 @@
       link.setAttribute('aria-disabled', 'true');
       link.removeAttribute('data-loading');
     });
+    document.querySelectorAll('[data-mac-download-link]').forEach(function (link) {
+      link.removeAttribute('href');
+      link.setAttribute('aria-disabled', 'true');
+      link.removeAttribute('data-loading');
+    });
     document.querySelectorAll('[data-release-status]').forEach(function (node) { node.textContent = 'Download temporaneamente non disponibile'; });
+    document.querySelectorAll('[data-mac-release-status]').forEach(function (node) { node.textContent = 'Download Mac temporaneamente non disponibile'; });
     document.querySelectorAll('[data-release-fallback]').forEach(function (node) {
       node.hidden = false;
       var fallbackLink = node.querySelector('a');
@@ -90,6 +124,7 @@
     RELEASES_URL: RELEASES_URL,
     installerScore: installerScore,
     selectWindowsInstaller: selectWindowsInstaller,
+    selectMacInstaller: selectMacInstaller,
     normalizeVersion: normalizeVersion,
     parseStableRelease: parseStableRelease,
     loadLatestRelease: loadLatestRelease

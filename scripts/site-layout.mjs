@@ -5,10 +5,10 @@ import { siteFeatures } from './site-config.mjs';
 // One tree, one build and one shared layout. Native documents, not a second SPA.
 export const allRoutes = [
   { key: 'home', path: 'index.html', label: 'Home', title: 'GymManager — Gestionale per Personal Trainer', description: 'Il lavoro quotidiano del Trainer, organizzato in un unico ecosistema professionale.', styles: ['desktop', 'home-story'], scripts: ['app-showcase', 'home-story', 'download'] },
-  { key: 'desktop', path: 'desktop/index.html', label: 'Desktop', title: 'Gestionale Desktop — GymManager', description: 'Scopri le aree del gestionale GymManager per Windows, con schermate reali e flussi di lavoro concreti.', styles: ['desktop'] },
+  { key: 'desktop', path: 'desktop/index.html', label: 'Desktop', title: 'Gestionale Desktop — GymManager', description: 'Scopri le aree del gestionale GymManager per Windows e Mac, con schermate reali e flussi di lavoro concreti.', styles: ['desktop'] },
   { key: 'trainer', path: 'app-trainer/index.html', label: 'App Trainer', title: 'App iOS Trainer — GymManager', description: 'Clienti, calendario, schede e agenda nella companion iOS Trainer.', scripts: ['app-showcase'] },
   { key: 'client', path: 'app-client/index.html', label: 'App Client', title: 'App iOS Client — GymManager', description: 'Il ruolo del Cliente nell’ecosistema GymManager. Presentazione in preparazione, senza disponibilità pubblica promessa.' },
-  { key: 'download', path: 'download/index.html', label: 'Scarica', title: 'Scarica GymManager', description: 'Ultima release stabile Desktop Windows e guida di installazione.', scripts: ['download'] },
+  { key: 'download', path: 'download/index.html', label: 'Scarica', title: 'Scarica GymManager', description: 'Installer Windows e Mac della release stabile GymManager, con guida di installazione.', scripts: ['download'] },
   { key: 'privacy', path: 'privacy/index.html', label: 'Privacy', title: 'Privacy Policy — GymManager', description: 'Privacy Policy per l’intero ecosistema GymManager.', styles: ['legal'], legal: true },
   { key: 'support', path: 'support/index.html', label: 'Supporto', title: 'Supporto — GymManager', description: 'Assistenza per accesso, account, privacy, sincronizzazione e problemi tecnici.', styles: ['legal'], legal: true }
 ];

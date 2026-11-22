@@ -82,7 +82,7 @@ export async function renderSitePages(root) {
   if (!trainer) throw new Error('Existing Trainer section missing');
   const content = new Map([
     ['home', home],
-    ['desktop', `<header class="section section--compact"><div class="container section-heading"><h1>GymManager Desktop, nel lavoro di ogni giorno.</h1><p>Esplora il gestionale Windows, area per area. Schermate reali con dati DEMO e spiegazioni pratiche, senza un manuale tecnico.</p></div></header>${renderDesktopOverview(featureExtras(sources.get('funzionalita.html')))}`],
+    ['desktop', `<header class="section section--compact"><div class="container section-heading"><h1>GymManager Desktop, nel lavoro di ogni giorno.</h1><p>Esplora il gestionale per Windows e Mac, area per area. Schermate reali con dati DEMO e spiegazioni pratiche, senza un manuale tecnico.</p></div></header>${renderDesktopOverview(featureExtras(sources.get('funzionalita.html')))}`],
     ['trainer', trainerPage(trainer)],
     ['client', clientPage()],
     ['download', mainOf(sources.get('download.html'))],
