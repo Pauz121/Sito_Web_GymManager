@@ -427,3 +427,5 @@ button { font: inherit; }
   .is-compact-story .app-showcase__steps { position: static; visibility: visible; pointer-events: auto; }
   .is-compact-story .app-showcase__step { height: auto; padding: 24px 0; }
 }
+.footer-contact { margin-top: 10px; font-size: .9rem; }
+.footer-contact a { text-decoration: underline; text-underline-offset: .2em; }
