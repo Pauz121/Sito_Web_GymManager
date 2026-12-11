@@ -31,13 +31,13 @@ test('Client source remains recoverable through the single presentation flag', (
 });
 
 test('public legal metadata, body and cross-links have no provisional presentation', () => {
-  for (const key of ['privacy','support']) {
+  for (const key of ['privacy','support','termini','elimina-account']) {
     const html = documents.get(key + '/index.html');
     assert.doesNotMatch(html, /bozza|draft|placeholder|pagina temporanea|ambiente temporaneo|dominio ufficiale|versione definitiva/i);
     assert.match(html, /class="legal-page"/);
     assert.match(html, /Paolino Bottiglieri/);
     assert.match(html, /mailto:Paolinob2@libero.it/);
-    assert.match(html, /datetime="2026-10-29"/);
+    assert.match(html, /Ultimo aggiornamento: <time datetime="\d{4}-\d{2}-\d{2}"/);
   }
 });
 

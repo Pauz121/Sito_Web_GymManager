@@ -38,7 +38,7 @@ test('final dark CTA keeps small text and keyboard focus legible at both gradien
 
 
 test('six public routes share one navigation tree; ten aliases point to relevant pages', () => {
-  assert.deepEqual(canonicalPages, ['index.html','desktop/index.html','app-trainer/index.html','download/index.html','privacy/index.html','support/index.html']);
+  assert.deepEqual(canonicalPages, ['index.html','desktop/index.html','app-trainer/index.html','download/index.html','privacy/index.html','support/index.html','termini/index.html','elimina-account/index.html']);
   assert.equal(legacyTargets.size,10);
   assert.deepEqual(desktopFeatures.map(feature => feature.slug), expected);
   assert.equal((desktop.match(/class="desktop-chapter"/g)||[]).length,8);

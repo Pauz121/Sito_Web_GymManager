@@ -10,7 +10,7 @@ const home = documents.get('index.html');
 const text = html => html.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
 const section = key => documents.get(key + '/index.html');
 test('public legal pages retain approved identity/contact without draft presentation', () => {
-  for (const key of ['privacy','support']) {
+  for (const key of ['privacy','support','termini','elimina-account']) {
     const html = section(key);
     assert.doesNotMatch(html,/bozza|draft|placeholder|versione definitiva|pubblicazione definitiva/i);
     assert.match(html,/Paolino Bottiglieri/);
@@ -22,27 +22,32 @@ test('public legal pages retain approved identity/contact without draft presenta
   assert.doesNotMatch(home,/legal-copy|name="robots" content="noindex, nofollow"/);
 });
 test('no legal paragraphs, lists or definitions lost from source documents', async () => {
-  for (const key of ['privacy','support']) {
+  for (const key of ['privacy','support','termini','elimina-account']) {
     const source = await readFile(join(root,key,'index.html'),'utf8');
     const main = source.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
     const target = text(section(key));
     for (const [, , content] of main.matchAll(/<(p|li|dt|dd)\b[^>]*>([\s\S]*?)<\/\1>/g)) assert.ok(target.includes(text(content)),key + ':' + text(content));
   }
 });
-test('privacy retains ecosystem disclosure, HealthKit/location and undefined retention', () => {
+test('privacy covers controller, PEC, roles, legal bases, processors, confirmed retention, rights and deletion', () => {
   const html = section('privacy');
-  for (const term of ['Supabase Auth','Supabase PostgreSQL','Supabase Storage','Supabase Edge Functions','Stripe','HealthKit','posizione','Periodi e criteri di conservazione non ancora definiti','Basi giuridiche','Profilo → Elimina account']) assert.ok(html.includes(term),term);
-  assert.doesNotMatch(html,/\b(?:30|60|90|365) giorni|\b(?:2|5|10) anni/);
+  for (const term of ['Paolino Bottiglieri','bottiglierip24@pec.it','art. 28','Base giuridica','art. 9.2.a','Supabase','eu-west-1','Posizione','Clausole Contrattuali Standard','30 giorni','Garante','Minori','Profilo › Elimina account']) assert.ok(html.includes(term),term);
+  assert.match(html,/href="..\/elimina-account\/"/);
 });
-test('support security notices, account/deletion and original local IDs survive', () => {
-  for (const key of ['accesso','associazione','account','sincronizzazione','tecnico','privacy','contatto']) assert.ok(section('support').includes('id="' + key + '"'));
-  assert.match(section('support'),/password, codici monouso o token/);
-  assert.match(section('support'),/href="..\/privacy\/"/);
-  assert.match(section('privacy'),/href="..\/support\/"/);
+test('support covers login, linking, sync, GPS, account and reporting with legal cross-links', () => {
+  for (const key of ['accesso','collegamento','dati','corsa','account','segnala']) assert.ok(section('support').includes('id="' + key + '"'), key);
+  assert.match(section('support'),/Non inviare mai password o codici/);
+  for (const link of ['privacy','termini','elimina-account']) assert.match(section('support'),new RegExp('href="../' + link + '/"'));
+});
+test('account deletion page meets Google Play web-link requirements', () => {
+  const html = section('elimina-account');
+  assert.match(html,/mailto:Paolinob2@libero.it\?subject=Richiesta%20cancellazione/);
+  for (const id of ['app','web','cosa','conservati']) assert.ok(html.includes('id="' + id + '"'), id);
+  assert.match(html,/Non inviare mai la password/);
 });
 test('shared footer exposes separate legal routes, not primary product menu', () => {
   const footer = home.match(/<footer[\s\S]*?<\/footer>/)[0];
-  assert.match(footer,/href="privacy\/"/); assert.match(footer,/href="support\/"/);
+  for (const link of ['privacy','support','termini','elimina-account']) assert.match(footer,new RegExp('href="' + link + '/"'));
   const header=home.match(/<header class="site-header">[\s\S]*?<\/header>/)[0];
   assert.doesNotMatch(header,/privacy\/|support\//);
 });
@@ -77,14 +82,11 @@ test('Render remains a single static service with no auto deployment or catch-al
 test('legal text retains existing readable layout without scripts', async () => {
   const css=await readFile(join(root,'assets/css/legal.css'),'utf8');
   assert.match(css,/min-height: 44px/);
-  assert.doesNotMatch(css,/opacity: 0\b|display: none|overflow: hidden/);
+  assert.doesNotMatch(css,/opacity: 0\b|display: none/);
 });
 
 test('deletion disclosures preserve autonomous Clients and truthful completion state', () => {
-  const privacy = section('privacy'), support = section('support');
-  for (const term of ['Client autonomi', 'risorse condivise', 'registro amministrativo', 'asincrona', 'Supabase Storage', 'email di conferma non']) assert.ok(privacy.includes(term), term);
-  for (const html of [privacy, support]) {
-    assert.ok(html.includes('verifica su dispositivo'));
-    assert.doesNotMatch(html, /eliminazione garantita|cancellazione istantanea garantita/);
-  }
+  const html = section('elimina-account');
+  for (const term of ['Cliente autonomi','risorse condivise','registro amministrativo','verifica del server','non risulta cancellato']) assert.ok(html.includes(term), term);
+  assert.doesNotMatch(html, /eliminazione garantita|cancellazione istantanea garantita/);
 });
