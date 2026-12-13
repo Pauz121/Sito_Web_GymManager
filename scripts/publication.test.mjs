@@ -9,25 +9,27 @@ import { renderHomeClient, renderHomeEcosystem } from './home-render.mjs';
 const root = resolve(import.meta.dirname, '..');
 const documents = await renderSitePages(root);
 
-test('Client marketing is disabled at build time, not merely hidden with CSS', async () => {
-  assert.equal(siteFeatures.clientMarketing, false);
+test('Allenami Cliente is published with real screens and never the old FitManager logo', async () => {
+  assert.equal(siteFeatures.clientMarketing, true);
   assert.ok(allRoutes.some(route => route.key === 'client'));
-  assert.ok(!routes.some(route => route.key === 'client'));
-  assert.ok(!documents.has('app-client/index.html'));
+  assert.ok(routes.some(route => route.key === 'client'));
+  assert.ok(documents.has('app-client/index.html'));
+  assert.match(documents.get('app-client/index.html'), /id="ios-client"/);
   const files = await publicFiles(root, documents);
   assert.ok(!files.has('assets/brand/client-logo.webp'));
+  assert.ok(files.has('assets/brand/allenami-icon.webp'));
   for (const [path, html] of documents) {
-    assert.doesNotMatch(html, /href="[^"]*app-client|id="ios-client"|client-logo\.webp/, path);
+    assert.doesNotMatch(html, /client-logo\.webp|FitManager|screenshots\/ios-trainer-/, path);
     const header = html.match(/<header class="site-header">[\s\S]*?<\/header>/)?.[0];
     const footer = html.match(/<footer[\s\S]*?<\/footer>/)?.[0];
-    for (const chrome of [header, footer].filter(Boolean)) assert.doesNotMatch(chrome, /App Client|bozza|draft/i);
+    for (const chrome of [header, footer].filter(Boolean)) assert.doesNotMatch(chrome, /bozza|draft/i);
   }
 });
 
-test('Client source remains recoverable through the single presentation flag', () => {
+test('Client presentation still depends on the single presentation flag', () => {
   assert.match(renderHomeClient(), /id="ios-client"/);
-  assert.match(renderHomeEcosystem({ includeClient: true }), /Client iOS/);
-  assert.doesNotMatch(renderHomeEcosystem(), /Client iOS|client-logo/);
+  assert.match(renderHomeEcosystem({ includeClient: true }), /Allenami Cliente/);
+  assert.doesNotMatch(renderHomeEcosystem({ includeClient: false }), /Allenami Cliente|client-logo/);
 });
 
 test('public legal metadata, body and cross-links have no provisional presentation', () => {

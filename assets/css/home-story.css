@@ -165,3 +165,22 @@
   .is-scroll-enhanced .story-slide .screenshot-image { height: auto; }
   .is-scroll-enhanced .story-counter, .is-scroll-enhanced .story-steps { display: none; }
 }
+
+/* Allenami introduction: dark band echoing the app's store identity. */
+.allenami-intro { color: var(--white); background: radial-gradient(circle at 18% 20%, rgba(217,41,63,.35), transparent 30rem), linear-gradient(135deg, #131316, #2a1218 70%, #4a1220); }
+.allenami-intro__layout { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); align-items: center; gap: clamp(40px,7vw,96px); }
+.allenami-intro__brand { display: flex; align-items: center; gap: 32px; }
+.allenami-intro__brand img { width: clamp(120px,14vw,190px); height: auto; border-radius: 22%; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+.allenami-intro__claim { margin: 0; font-size: clamp(2rem,4vw,3.3rem); font-weight: 900; line-height: .98; letter-spacing: -.02em; text-transform: uppercase; }
+.allenami-intro__claim em { font-style: normal; color: #ff4a5f; }
+.allenami-intro .eyebrow { color: #ff9daa; }
+.allenami-intro h2 { margin: 0 0 20px; font-size: clamp(2rem,4.2vw,3.3rem); line-height: 1.08; letter-spacing: -.035em; text-wrap: balance; }
+.allenami-intro__copy > p { max-width: 60ch; color: rgba(255,255,255,.78); font-size: 1.05rem; }
+.allenami-intro__roles { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; margin-top: 32px; }
+.allenami-intro__roles a { display: grid; gap: 6px; padding: 20px 22px; border: 1px solid rgba(255,255,255,.16); border-radius: var(--radius-md); background: rgba(255,255,255,.06); color: inherit; text-decoration: none; transition: border-color 200ms, background 200ms; }
+.allenami-intro__roles a:hover, .allenami-intro__roles a:focus-visible { border-color: #ff4a5f; background: rgba(255,255,255,.1); }
+.allenami-intro__roles strong { font-size: 1.05rem; }
+.allenami-intro__roles strong::after { content: " →"; color: #ff4a5f; }
+.allenami-intro__roles span { color: rgba(255,255,255,.72); font-size: .9rem; }
+@media (max-width:959px) { .allenami-intro__layout { grid-template-columns: minmax(0,1fr); } }
+@media (max-width:560px) { .allenami-intro__roles { grid-template-columns: minmax(0,1fr); } .allenami-intro__brand { gap: 20px; } }

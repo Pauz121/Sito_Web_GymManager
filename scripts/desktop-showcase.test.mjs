@@ -37,8 +37,8 @@ test('final dark CTA keeps small text and keyboard focus legible at both gradien
 });
 
 
-test('six public routes share one navigation tree; ten aliases point to relevant pages', () => {
-  assert.deepEqual(canonicalPages, ['index.html','desktop/index.html','app-trainer/index.html','download/index.html','privacy/index.html','support/index.html','termini/index.html','elimina-account/index.html']);
+test('seven public routes share one navigation tree; ten aliases point to relevant pages', () => {
+  assert.deepEqual(canonicalPages, ['index.html','desktop/index.html','app-trainer/index.html','app-client/index.html','download/index.html','privacy/index.html','support/index.html','termini/index.html','elimina-account/index.html']);
   assert.equal(legacyTargets.size,10);
   assert.deepEqual(desktopFeatures.map(feature => feature.slug), expected);
   assert.equal((desktop.match(/class="desktop-chapter"/g)||[]).length,8);
@@ -47,7 +47,7 @@ test('six public routes share one navigation tree; ten aliases point to relevant
     assert.doesNotMatch(html,/http-equiv="refresh"/);
     assert.equal((html.match(/<h1\b/g)||[]).length,1,route);
     const nav=html.match(/<div class="nav-links"[\s\S]*?<\/div>/)[0];
-    assert.deepEqual([...nav.matchAll(/>([^<]+)<\/a>/g)].map(m=>m[1]),['Home','Desktop','App Trainer','Scarica']);
+    assert.deepEqual([...nav.matchAll(/>([^<]+)<\/a>/g)].map(m=>m[1]),['Home','Desktop','App Trainer','App Cliente','Scarica']);
     assert.doesNotMatch(nav,/data-nav-section/);
   }
   for (const [route,target] of legacyTargets) {
@@ -71,10 +71,10 @@ test('all eight details and actual workflows are present below their own large r
 });
 test('Home is only product overview: detail chapters, download form and legal stay on their routes', () => {
   assert.doesNotMatch(home,/class="desktop-chapter"|class="legal-copy"|id="download-card"/);
-  for (const key of ['desktop','ios-trainer','come-funziona','ecosistema']) assert.ok(home.includes('id="'+key+'"'),key);
+  for (const key of ['desktop','allenami','ios-trainer','ios-client','come-funziona','ecosistema']) assert.ok(home.includes('id="'+key+'"'),key);
   assert.match(home,/href="desktop\/">Approfondisci il Desktop/);
-  assert.match(home,/href="app-trainer\/">Approfondisci l’app Trainer/);
-  assert.doesNotMatch(home,/href="app-client\//);
+  assert.match(home,/href="app-trainer\/">Approfondisci Allenami per il Trainer/);
+  assert.match(home,/href="app-client\/">Approfondisci Allenami per il Cliente/);
 });
 test('Home keeps its opening and places the large mockup after both original buttons', () => {
   assert.match(home, /Il tuo lavoro da Trainer, <em>in un unico posto\.<\/em>/);

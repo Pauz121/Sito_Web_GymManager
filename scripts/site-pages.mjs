@@ -3,7 +3,7 @@ import { join, posix } from 'node:path';
 import { desktopFeatures } from '../content/desktop-features.mjs';
 import { escapeHtml, renderDesktopOverview } from './desktop-render.mjs';
 import { routes, relativeUrl, renderLayout } from './site-layout.mjs';
-import { renderHomeDesktopStory, renderHomeClient, renderHomeEcosystem } from './home-render.mjs';
+import { renderHomeDesktopStory, renderHomeAllenami, renderHomeTrainer, renderHomeClient, renderHomeEcosystem } from './home-render.mjs';
 import { siteFeatures } from './site-config.mjs';
 
 export { routes };
@@ -65,17 +65,19 @@ function redirectPage(path, target) {
   const href = relativeUrl(path,target);
   return `<!doctype html>\n<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pagina spostata — GymManager</title><meta name="description" content="Continua nella pagina GymManager richiesta."><meta name="robots" content="noindex, follow"><meta http-equiv="refresh" content="0;url=${escapeHtml(href)}"></head><body><main id="contenuto"><h1>La pagina è stata riordinata</h1><p><a href="${escapeHtml(href)}">Continua nella pagina richiesta</a></p></main></body></html>\n`;
 }
-function trainerPage(trainer) {
-  return `<section class="section section--compact"><div class="container section-heading"><h1>Allenami per il Trainer, su iPhone.</h1><p>La companion del professionista: il contesto del gestionale anche quando non sei davanti al computer.</p></div></section>${trainer.replace('href="#ecosistema"', 'href="index.html#ecosistema"')}`;
+function appPage(title, lead, section) {
+  return `<section class="section section--compact"><div class="container section-heading"><h1>${title}</h1><p>${lead}</p></div></section>${section.replace(/href="#ecosistema"/g, 'href="index.html#ecosistema"')}`;
 }
-function clientPage() {
-  return `<section class="section"><div class="container section-heading"><h1>Allenami per il Cliente.<br>Il percorso, dalla parte del cliente.</h1><p>Un’app nativa separata dall’app Trainer, dedicata al cliente e alla consultazione del proprio percorso.</p><p class="status">Presentazione in preparazione</p></div><div class="container client-preview__layout"><div><h2>Due ruoli, un ecosistema.</h2><p>Il Desktop è il centro operativo del professionista. L’esperienza Client ha un ruolo distinto e non sostituisce gli strumenti del Trainer.</p><a class="text-link" href="index.html#ecosistema">Scopri l’ecosistema GymManager</a></div><div class="client-preview__status"><h2>Solo immagini reali.</h2><p>Le schermate e gli approfondimenti verranno integrati dopo la verifica dei materiali reali dell’app Client. Nessuna interfaccia simulata e nessuna data di rilascio pubblico promessa.</p></div></div></section>`;
-}
+const trainerPage = section => appPage('Allenami per il Trainer.', 'L’area Trainer dell’app Allenami: il contesto del gestionale GymManager anche quando non sei davanti al computer.', section);
+const clientPage = section => appPage('Allenami per il Cliente.', 'L’area Cliente dell’app Allenami: allenamento, dieta, progressi e appuntamenti, da solo o collegato al proprio Trainer.', section);
 export async function renderSitePages(root) {
   const sources = new Map(await Promise.all(sourcePages.map(async path => [path, await readFile(join(root,path),'utf8')])));
   let home = mainOf(sources.get('index.html'));
   if (home.split('<!-- DESKTOP_PREVIEW -->').length !== 2) throw new Error('One Desktop preview marker required');
   home = home.replace('<!-- DESKTOP_PREVIEW -->', renderHomeDesktopStory());
+  for (const marker of ['<!-- ALLENAMI_INTRO -->', '<!-- TRAINER_SHOWCASE -->']) if (home.split(marker).length !== 2) throw new Error('One marker required: ' + marker);
+  home = home.replace('<!-- ALLENAMI_INTRO -->', siteFeatures.clientMarketing ? renderHomeAllenami() : '');
+  home = home.replace('<!-- TRAINER_SHOWCASE -->', renderHomeTrainer());
   home = home.replace('<!-- CLIENT_PREVIEW -->', siteFeatures.clientMarketing ? renderHomeClient() : '');
   home = home.replace('<!-- ECOSYSTEM_STORY -->', renderHomeEcosystem());
   const trainer = home.match(/<section[^>]+id="ios-trainer"[\s\S]*?<\/section>/)?.[0];
@@ -84,7 +86,7 @@ export async function renderSitePages(root) {
     ['home', home],
     ['desktop', `<header class="section section--compact"><div class="container section-heading"><h1>GymManager Desktop, nel lavoro di ogni giorno.</h1><p>Esplora il gestionale per Windows e Mac, area per area. Schermate reali con dati DEMO e spiegazioni pratiche, senza un manuale tecnico.</p></div></header>${renderDesktopOverview(featureExtras(sources.get('funzionalita.html')))}`],
     ['trainer', trainerPage(trainer)],
-    ['client', clientPage()],
+    ['client', clientPage(renderHomeClient())],
     ['download', mainOf(sources.get('download.html'))],
     ['privacy', mainOf(sources.get('privacy/index.html'))],
     ['support', mainOf(sources.get('support/index.html'))],
