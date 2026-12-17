@@ -38,7 +38,7 @@ test('final dark CTA keeps small text and keyboard focus legible at both gradien
 
 
 test('seven public routes share one navigation tree; ten aliases point to relevant pages', () => {
-  assert.deepEqual(canonicalPages, ['index.html','desktop/index.html','app-trainer/index.html','app-client/index.html','download/index.html','privacy/index.html','support/index.html','termini/index.html','elimina-account/index.html']);
+  assert.deepEqual(canonicalPages, ['index.html','desktop/index.html','app-trainer/index.html','app-client/index.html','download/index.html','privacy/index.html','support/index.html','termini/index.html','cookie/index.html','elimina-account/index.html']);
   assert.equal(legacyTargets.size,10);
   assert.deepEqual(desktopFeatures.map(feature => feature.slug), expected);
   assert.equal((desktop.match(/class="desktop-chapter"/g)||[]).length,8);
@@ -78,9 +78,9 @@ test('Home is only product overview: detail chapters, download form and legal st
 });
 test('Home keeps its opening and places the large mockup after both original buttons', () => {
   assert.match(home, /Il tuo lavoro da Trainer, <em>in un unico posto\.<\/em>/);
-  assert.ok(home.indexOf('Scarica GymManager</a>') < home.indexOf('class="hero-visual'));
+  assert.ok(home.indexOf('Scarica Allenami Desktop</a>') < home.indexOf('class="hero-visual'));
   assert.ok(home.indexOf('Guarda il gestionale</a>') < home.indexOf('class="hero-visual'));
-  assert.match(home, /href="download\/">Scarica GymManager/);
+  assert.match(home, /href="download\/">Scarica Allenami Desktop/);
   assert.match(home, /href="#desktop">Guarda il gestionale/);
   assert.equal((home.match(/<h1\b/g) || []).length, 1);
   assert.equal((home.match(/<main\b/g) || []).length, 1);

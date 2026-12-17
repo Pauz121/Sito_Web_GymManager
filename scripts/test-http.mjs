@@ -40,7 +40,7 @@ for (const screen of ['trainer-home', 'trainer-clients', 'trainer-client-card', 
   assert.equal(response.status, 200);
   assert.equal(response.headers.get('content-type'), 'image/webp');
 }
-for (const [path, type] of [['gymmanager-logo.webp', 'image/webp'], ['allenami-icon.webp', 'image/webp'], ['favicon.png', 'image/png']]) {
+for (const [path, type] of [['allenami-logo.webp', 'image/webp'], ['allenami-icon.webp', 'image/webp'], ['favicon.png', 'image/png']]) {
   const response = await fetch(base + '/assets/brand/' + path);
   assert.equal(response.status, 200);
   assert.equal(response.headers.get('content-type'), type);

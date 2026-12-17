@@ -66,7 +66,7 @@ test('public package references only WebP Allenami screens and real brand, never
   assert.equal(files.has('assets/videos/ios-trainer-overview-web.mp4'), false);
   assert.equal(files.has('assets/screenshots/ios-trainer-poster.webp'), false);
   assert.ok(files.has('assets/brand/favicon.png'));
-  assert.ok(files.has('assets/brand/gymmanager-logo.webp'));
+  assert.ok(files.has('assets/brand/allenami-logo.webp'));
   assert.ok(files.has('assets/brand/allenami-icon.webp'));
   for (const file of files) assert.doesNotMatch(file, /ios-trainer-|client-logo/);
 });

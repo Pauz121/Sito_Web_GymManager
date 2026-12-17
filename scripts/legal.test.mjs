@@ -10,19 +10,20 @@ const home = documents.get('index.html');
 const text = html => html.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
 const section = key => documents.get(key + '/index.html');
 test('public legal pages retain approved identity/contact without draft presentation', () => {
-  for (const key of ['privacy','support','termini','elimina-account']) {
+  for (const key of ['privacy','support','termini','cookie','elimina-account']) {
     const html = section(key);
     assert.doesNotMatch(html,/bozza|draft|placeholder|versione definitiva|pubblicazione definitiva/i);
     assert.match(html,/Paolino Bottiglieri/);
     assert.match(html,/mailto:Paolinob2@libero.it/);
     assert.doesNotMatch(html,/name="robots" content="noindex, nofollow"/);
     assert.doesNotMatch(html,/<form|<input|<iframe|100% sicur|GDPR certified|military grade/i);
-    assert.doesNotMatch(html,/http-equiv="refresh"|rel="canonical"/);
+    assert.doesNotMatch(html,/http-equiv="refresh"/);
+    assert.match(html,new RegExp('<link rel="canonical" href="https://allenami.net/' + key + '/">'));
   }
   assert.doesNotMatch(home,/legal-copy|name="robots" content="noindex, nofollow"/);
 });
 test('no legal paragraphs, lists or definitions lost from source documents', async () => {
-  for (const key of ['privacy','support','termini','elimina-account']) {
+  for (const key of ['privacy','support','termini','cookie','elimina-account']) {
     const source = await readFile(join(root,key,'index.html'),'utf8');
     const main = source.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
     const target = text(section(key));
@@ -47,7 +48,7 @@ test('account deletion page meets Google Play web-link requirements', () => {
 });
 test('shared footer exposes separate legal routes, not primary product menu', () => {
   const footer = home.match(/<footer[\s\S]*?<\/footer>/)[0];
-  for (const link of ['privacy','support','termini','elimina-account']) assert.match(footer,new RegExp('href="' + link + '/"'));
+  for (const link of ['privacy','support','termini','cookie','elimina-account']) assert.match(footer,new RegExp('href="' + link + '/"'));
   const header=home.match(/<header class="site-header">[\s\S]*?<\/header>/)[0];
   assert.doesNotMatch(header,/privacy\/|support\//);
 });
@@ -89,4 +90,26 @@ test('deletion disclosures preserve autonomous Clients and truthful completion s
   const html = section('elimina-account');
   for (const term of ['Cliente autonomi','risorse condivise','registro amministrativo','verifica del server','non risulta cancellato']) assert.ok(html.includes(term), term);
   assert.doesNotMatch(html, /eliminazione garantita|cancellazione istantanea garantita/);
+});
+
+test('every public page shows only the Allenami brand, never GymManager', async () => {
+  for (const [path, html] of documents) {
+    const visible = html.replace(/<script[\s\S]*?<\/script>/g,'').replace(/https:\/\/[^"\s<]+/g,'');
+    assert.doesNotMatch(visible,/gym\s?manager|GYMMANAGER|FitManager/i,path);
+  }
+  const brand = home.match(/<a class="brand"[\s\S]*?<\/a>/)[0];
+  assert.match(brand,/allenami-logo\.webp/); assert.match(brand,/<span>ALLENAMI<\/span>/);
+});
+test('cookie policy explains no consent banner is needed and lists only technical cookies', () => {
+  const html = section('cookie');
+  for (const term of ['profilazione','Google Analytics','Linee guida del Garante','10 giugno 2021','Cloudflare','api.github.com','localStorage']) assert.ok(html.includes(term),term);
+  assert.match(section('privacy'),/href="..\/cookie\/"/);
+});
+test('allenami.net domain: canonical, og:url, sitemap and robots', () => {
+  assert.match(home,/<link rel="canonical" href="https:\/\/allenami\.net\/">/);
+  assert.match(home,/<meta property="og:url" content="https:\/\/allenami\.net\/">/);
+  const sitemap = documents.get('sitemap.xml');
+  for (const path of ['', 'privacy/', 'cookie/', 'elimina-account/', 'support/', 'termini/']) assert.ok(sitemap.includes('<loc>https://allenami.net/' + path + '</loc>'), path);
+  assert.doesNotMatch(sitemap,/funzionalita|download\.html/);
+  assert.match(documents.get('robots.txt'),/Sitemap: https:\/\/allenami\.net\/sitemap\.xml/);
 });

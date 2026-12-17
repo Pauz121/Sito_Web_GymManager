@@ -9,7 +9,7 @@ const site = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 // All routes are built together. Never serve raw source fragments as independent pages.
 const root = join(site, 'dist');
 const port = Number(process.env.GYMMANAGER_SITE_PORT || 8765);
-const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.png': 'image/png', '.webp': 'image/webp', '.mp4': 'video/mp4', '.vtt': 'text/vtt; charset=utf-8' };
+const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.png': 'image/png', '.webp': 'image/webp', '.mp4': 'video/mp4', '.vtt': 'text/vtt; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml; charset=utf-8' };
 const pages = new Set(publicPages);
 const inside = (path) => { const rel = relative(root, path); return rel !== '..' && !rel.startsWith('..\\') && !rel.startsWith('../') && !isAbsolute(rel); };
 
@@ -26,7 +26,7 @@ createServer(async (request, response) => {
     }
     const requested = pathname.endsWith('/') ? pathname.slice(1) + 'index.html' : pathname.replace(/^\/+/, '');
     // Never expose raw uploads, local handoff, scripts, or QA files over HTTP.
-    if (!pages.has(requested) && !isPublicAsset(requested)) throw new Error('Not public');
+    if (!pages.has(requested) && !isPublicAsset(requested) && !['robots.txt', 'sitemap.xml'].includes(requested)) throw new Error('Not public');
     const candidate = await realpath(resolve(root, requested));
     if (!inside(candidate) || !types[extname(candidate)]) throw new Error('Not public');
     const info = await stat(candidate);

@@ -40,7 +40,7 @@ test('public Home keeps hero and Desktop, then presents Allenami for Trainer and
   const names=[...main.matchAll(/<section\b[^>]*>/g)].map(m=>m[0].match(/id="([^"]+)"/)?.[1]||'hero');
   assert.deepEqual(names,['hero','desktop','allenami','ios-trainer','ios-client','ecosistema','inizia']);
   assert.doesNotMatch(main,/class="desktop-chapter"|class="legal-copy"|id="download-card"/);
-  assert.match(main,/href="download\/">Scarica GymManager/);
+  assert.match(main,/href="download\/">Scarica Allenami Desktop/);
   assert.equal((home.match(/<footer\b/g)||[]).length,1);
 });
 test('public ecosystem shows real Desktop, Allenami Trainer and Allenami Cliente screens',()=>{
