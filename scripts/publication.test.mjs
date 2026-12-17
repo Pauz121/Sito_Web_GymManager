@@ -48,5 +48,21 @@ test('Cloudflare uses the existing Worker and established build with a dist-only
   assert.equal(config.assets.html_handling, 'auto-trailing-slash');
   assert.equal(config.assets.not_found_handling, 'none');
   assert.equal(config.build.command, 'node scripts/validate-site.mjs && node scripts/prepare-public.mjs');
-  for (const key of ['account_id','routes','vars','secrets','d1_databases','r2_buckets']) assert.equal(config[key], undefined);
+  for (const key of ['account_id','vars','secrets','d1_databases','r2_buckets']) assert.equal(config[key], undefined);
+  assert.equal(config.main, 'worker/index.mjs');
+  assert.equal(config.assets.binding, 'ASSETS');
+  assert.deepEqual(config.routes, [{ pattern: 'allenami.net', custom_domain: true }, { pattern: 'www.allenami.net', custom_domain: true }]);
+});
+
+test('worker redirects www to the main domain and serves everything else from dist', async () => {
+  const { default: worker } = await import('../worker/index.mjs');
+  const env = { ASSETS: { fetch: async request => new Response('asset:' + new URL(request.url).pathname) } };
+  const www = await worker.fetch(new Request('https://www.allenami.net/privacy/?x=1'), env);
+  assert.equal(www.status, 301);
+  assert.equal(www.headers.get('location'), 'https://allenami.net/privacy/?x=1');
+  for (const host of ['allenami.net', 'gym-manager.paolinob2.workers.dev']) {
+    const response = await worker.fetch(new Request(`https://${host}/support/`), env);
+    assert.equal(response.status, 200);
+    assert.equal(await response.text(), 'asset:/support/');
+  }
 });
