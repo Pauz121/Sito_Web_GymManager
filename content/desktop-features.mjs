@@ -8,7 +8,7 @@ const records = [
     shortDescription: 'Check in studio, impegni, attività e scadenze: il punto da cui riconoscere le priorità e aprire l’area giusta.',
     longDescription: 'Prima di entrare nei singoli programmi, ritrova la situazione operativa del giorno. La Dashboard riunisce i riepiloghi abilitati per il Trainer e i collegamenti alle aree di lavoro: non devi ricostruire il contesto ogni volta che apri il gestionale.',
     purpose: 'Capire da dove iniziare. Distingui i controlli in studio dagli allenamenti, leggi le attività ancora aperte e individua le quote da verificare prima di passare al dettaglio.',
-    heroImage: image('desktop-dashboard', 1600, 828, 'Dashboard reale GymManager del Trainer Demo con check del giorno, agenda personale e pagamenti da controllare', 'Dashboard registrata nell’account Trainer Demo. I riquadri dipendono dalla configurazione del Trainer.'),
+    heroImage: image('desktop-dashboard', 1600, 828, 'Dashboard reale Allenami del Trainer Demo con check del giorno, agenda personale e pagamenti da controllare', 'Dashboard registrata nell’account Trainer Demo. I riquadri dipendono dalla configurazione del Trainer.'),
     actions: ['Consultare il numero dei check in studio del giorno.', 'Aprire il calendario delle lezioni dai riepiloghi abilitati.', 'Ritrovare le attività aperte e aggiungere un promemoria personale.', 'Passare ai pagamenti per approfondire una scadenza.'],
     capabilities: [
       { title: 'Impegni con un contesto', text: 'Check in studio e lezioni mantengono la propria destinazione: il riepilogo ti porta al calendario pertinente.' },
@@ -72,8 +72,8 @@ const records = [
     shortDescription: 'Modelli, sessioni ed esercizi diventano programmi assegnabili: serie, ripetizioni, recuperi e settimane mantengono una struttura leggibile.',
     longDescription: 'Parti da un modello, organizza le sessioni e scegli gli esercizi dal catalogo pertinente. Imposta le indicazioni del lavoro e assegna una copia al cliente, mantenendo distinta la base riutilizzabile dal suo programma personale.',
     purpose: 'Dare una struttura alla programmazione, non soltanto un elenco di esercizi. Il modello raccoglie il metodo; la copia cliente lo rende utilizzabile nel percorso della persona.',
-    heroImage: image('04-workout-plan', 1600, 820, 'Editor reale di una scheda GymManager con sessioni del modello DEMO ed esercizi programmati', 'Scheda di allenamento registrata nell’ambiente DEMO.'),
-    screenshots: [image('05-body-focus', 1600, 820, 'Body Focus reale GymManager con mappa muscolare e analisi dei volumi del programma DEMO', 'Il riepilogo del programma mostra Body Focus, volumi e distribuzione del lavoro.')],
+    heroImage: image('04-workout-plan', 1600, 820, 'Editor reale di una scheda Allenami con sessioni del modello DEMO ed esercizi programmati', 'Scheda di allenamento registrata nell’ambiente DEMO.'),
+    screenshots: [image('05-body-focus', 1600, 820, 'Body Focus reale Allenami con mappa muscolare e analisi dei volumi del programma DEMO', 'Il riepilogo del programma mostra Body Focus, volumi e distribuzione del lavoro.')],
     actions: ['Creare un modello e organizzare le sessioni.', 'Selezionare gli esercizi secondo le linee di lavoro.', 'Definire serie, ripetizioni, recuperi, RIR e note operative.', 'Usare progressioni multi-settimana e consultare il riepilogo.', 'Assegnare il modello al cliente e distinguere bozze, piani attivi e storico.'],
     capabilities: [
       { title: 'Catalogo e linee di lavoro', text: 'La sessione usa le linee selezionate per organizzare la scelta degli esercizi. Il programma mantiene un ordine esplicito.' },
@@ -89,8 +89,8 @@ const records = [
     shortDescription: 'Organizza giornate, pasti, alimenti e quantità. Riusa i modelli e personalizza i piani dei clienti con un riepilogo energetico chiaro.',
     longDescription: 'L’area Alimentazione distingue i modelli riutilizzabili dai piani assegnati. La struttura scende dalla giornata al singolo alimento: i riepiloghi di calorie e macronutrienti rimangono collegati alle quantità effettivamente presenti nel piano.',
     purpose: 'Costruire e consultare piani ordinati, evitando di separare la struttura dei pasti dai numeri del riepilogo. I valori supportano il lavoro del professionista: non rappresentano una diagnosi o una prescrizione medica del software.',
-    heroImage: image('07-nutrition-overview', 1600, 820, 'Piano nutrizionale reale GymManager con giornate, riepilogo energetico e macronutrienti del cliente DEMO', 'Piano alimentare del cliente sintetico DEMO.'),
-    screenshots: [image('08-nutrition-client-plan', 1600, 820, 'Dettaglio reale di pasti, alimenti e quantità nel piano nutrizionale GymManager del cliente DEMO', 'Dalla giornata ai pasti: quantità e riepiloghi appartengono al piano demo.')],
+    heroImage: image('07-nutrition-overview', 1600, 820, 'Piano nutrizionale reale Allenami con giornate, riepilogo energetico e macronutrienti del cliente DEMO', 'Piano alimentare del cliente sintetico DEMO.'),
+    screenshots: [image('08-nutrition-client-plan', 1600, 820, 'Dettaglio reale di pasti, alimenti e quantità nel piano nutrizionale Allenami del cliente DEMO', 'Dalla giornata ai pasti: quantità e riepiloghi appartengono al piano demo.')],
     actions: ['Creare un modello o aprire un piano già assegnato.', 'Organizzare giornate Standard o ON/OFF e i relativi pasti.', 'Cercare gli alimenti e impostare le quantità.', 'Consultare calorie, proteine, carboidrati e grassi.', 'Copiare giornate, assegnare il modello e modificare la copia cliente.'],
     capabilities: [
       { title: 'Modello e piano, ruoli diversi', text: 'Il modello prepara una base riutilizzabile. L’assegnazione mantiene il piano personale distinto dalla struttura di partenza.' },
@@ -106,7 +106,7 @@ const records = [
     shortDescription: 'Peso, circonferenze e rilevazioni nel tempo: raccogli i dati del cliente e confrontali con il loro contesto.',
     longDescription: 'La pagina Progressi affianca alle rilevazioni salvate una lettura nel tempo delle misure disponibili. Puoi passare dal valore più recente allo storico e ai grafici, senza trasformare l’assenza di un dato in un risultato inventato.',
     purpose: 'Raccogliere, confrontare e comprendere l’andamento. Ogni rilevazione conserva la propria data; i grafici permettono di leggere le variazioni delle metriche effettivamente registrate.',
-    heroImage: image('10-progress', 1600, 828, 'Progressi reali GymManager con peso, circonferenze e cronologia del cliente sintetico Giulio Bianchi DEMO', 'Rilevazioni e grafici del percorso sintetico DEMO: nessun risultato reale promesso.'),
+    heroImage: image('10-progress', 1600, 828, 'Progressi reali Allenami con peso, circonferenze e cronologia del cliente sintetico Giulio Bianchi DEMO', 'Rilevazioni e grafici del percorso sintetico DEMO: nessun risultato reale promesso.'),
     actions: ['Registrare peso e circonferenze con una data.', 'Aggiungere note alla rilevazione.', 'Consultare lo storico e confrontare le misure disponibili.', 'Visualizzare i grafici delle metriche registrate.', 'Usare i protocolli plicometrici presenti, quando i dati richiesti sono disponibili.'],
     capabilities: [
       { title: 'La data conta', text: 'Una rilevazione resta collegata al momento in cui è stata raccolta, insieme alle eventuali note.' },
@@ -122,7 +122,7 @@ const records = [
     shortDescription: 'Distingui quote in regola, in scadenza e scadute. Consulta rinnovi e movimenti senza perdere il riferimento al cliente.',
     longDescription: 'La sezione Pagamenti raccoglie abbonamenti, scadenze e storico delle quote. È un supporto all’organizzazione del rapporto economico con il cliente, non un sistema di contabilità fiscale o di fatturazione elettronica.',
     purpose: 'Capire cosa richiede attenzione e ritrovare ciò che è già stato registrato. I filtri aiutano a concentrarsi sulle scadenze; il registro mantiene leggibili periodo, importo, metodo e stato.',
-    heroImage: image('desktop-pagamenti', 1600, 820, 'Pagamenti e abbonamenti reali GymManager con stati e scadenze di quattro clienti esplicitamente DEMO', 'Quote e date sintetiche dell’account Trainer Demo.'),
+    heroImage: image('desktop-pagamenti', 1600, 820, 'Pagamenti e abbonamenti reali Allenami con stati e scadenze di quattro clienti esplicitamente DEMO', 'Quote e date sintetiche dell’account Trainer Demo.'),
     actions: ['Cercare un cliente e filtrare gli abbonamenti per stato.', 'Controllare scadenza, quota e ultimo pagamento.', 'Registrare un rinnovo.', 'Consultare il registro con periodo, metodo, importo, stato e note.'],
     capabilities: [
       { title: 'Stati distinti', text: 'Le etichette In regola, In scadenza e Scaduto aiutano a distinguere cosa richiede una verifica.' },

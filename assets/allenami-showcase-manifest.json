@@ -1,0 +1,135 @@
+{
+ "sourceStatus": "Schermate reali dell’app Allenami fornite dal proprietario (anteprima-trainer.png, anteprima-cliente.png), ritagliate e ridimensionate a 400x866 senza modifiche all’interfaccia. Solo dati di prova (Giulia Prova, Marco Esempio, Luca).",
+ "icon": {
+  "path": "assets/brand/allenami-icon.webp",
+  "source": "icone.png",
+  "crop": [
+   0,
+   0,
+   512,
+   512
+  ]
+ },
+ "screens": [
+  {
+   "id": "home",
+   "path": "assets/screenshots/allenami-trainer-home.webp",
+   "source": "anteprima-trainer.png",
+   "crop": [
+    20,
+    50,
+    410,
+    893
+   ],
+   "sha256": "2a41480880af7b60c3c8b589e9ef3eb3eaf97f87377d1695505668c67f4189b1"
+  },
+  {
+   "id": "clients",
+   "path": "assets/screenshots/allenami-trainer-clients.webp",
+   "source": "anteprima-trainer.png",
+   "crop": [
+    430,
+    50,
+    820,
+    893
+   ],
+   "sha256": "6a0b11238712e47488ff7ca92c081757241db22483a890b4a3e964651f55fc71"
+  },
+  {
+   "id": "client-card",
+   "path": "assets/screenshots/allenami-trainer-client-card.webp",
+   "source": "anteprima-trainer.png",
+   "crop": [
+    840,
+    50,
+    1230,
+    893
+   ],
+   "sha256": "74aefc641c15f537c004096e573cfbd83ce8159fb2aed92bd3d8703bad7c3d0c"
+  },
+  {
+   "id": "programs",
+   "path": "assets/screenshots/allenami-trainer-programs.webp",
+   "source": "anteprima-trainer.png",
+   "crop": [
+    20,
+    949,
+    410,
+    1792
+   ],
+   "sha256": "89a551ae5ebef1e511e72738e2dc772dc8e7af8906baecc1798b4fb6a7c17b0a"
+  },
+  {
+   "id": "agenda",
+   "path": "assets/screenshots/allenami-trainer-agenda.webp",
+   "source": "anteprima-trainer.png",
+   "crop": [
+    430,
+    949,
+    820,
+    1792
+   ],
+   "sha256": "b8b96d943cf471292847fe37f3ca060cfa3b0edce20cd6253e46342d2d65d96d"
+  },
+  {
+   "id": "today",
+   "path": "assets/screenshots/allenami-client-today.webp",
+   "source": "anteprima-cliente.png",
+   "crop": [
+    430,
+    50,
+    820,
+    893
+   ],
+   "sha256": "94438e18b5911c5c2c6eac7d8cc6ec2a627719d97035eb8a3ac5752b0a4e5e98"
+  },
+  {
+   "id": "workout",
+   "path": "assets/screenshots/allenami-client-workout.webp",
+   "source": "anteprima-cliente.png",
+   "crop": [
+    840,
+    50,
+    1230,
+    893
+   ],
+   "sha256": "d48680e9a3c78b60545ee7eb07e5f6e67765a4cca782e4610c7ce144906fe014"
+  },
+  {
+   "id": "nutrition",
+   "path": "assets/screenshots/allenami-client-nutrition.webp",
+   "source": "anteprima-cliente.png",
+   "crop": [
+    1250,
+    50,
+    1640,
+    893
+   ],
+   "sha256": "71aa9c86e57afec9da9afc9a8df4ebf5309a3330fcc67bc9466197d6dd0b8252"
+  },
+  {
+   "id": "progress",
+   "path": "assets/screenshots/allenami-client-progress.webp",
+   "source": "anteprima-cliente.png",
+   "crop": [
+    20,
+    949,
+    410,
+    1792
+   ],
+   "sha256": "1099266f4615cd6f11bab8a30687fc9d254673309c823b962db007e571babe38"
+  },
+  {
+   "id": "link",
+   "path": "assets/screenshots/allenami-client-link.webp",
+   "source": "anteprima-cliente.png",
+   "crop": [
+    840,
+    949,
+    1230,
+    1792
+   ],
+   "sha256": "94719476a238134a9da2557e4434c1a4f98e9b486325e0cc08efe60e988cb913"
+  }
+ ]
+}

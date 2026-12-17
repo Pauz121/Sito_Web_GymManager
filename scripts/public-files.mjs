@@ -17,6 +17,7 @@ export function localTarget(page, href) {
 export async function publicFiles(root, documents = null) {
   documents ||= await renderSitePages(root);
   const files = new Set(pages);
+  for (const extra of ['robots.txt', 'sitemap.xml']) if (documents.has(extra)) files.add(extra);
   for (const page of pages) {
     const html = documents.get(page);
     for (const match of html.matchAll(/(?:src|href|poster)="([^"]+)"/g)) {

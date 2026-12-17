@@ -35,20 +35,20 @@ test('motion is additive with no wheel hijack, dependency, timer or forced focus
   assert.match(css,/\.story-slide \{ min-width: 0; margin:/);
 });
 
-test('public Home has five sections without a Client marketing gap',()=>{
+test('public Home keeps hero and Desktop, then presents Allenami for Trainer and Cliente',()=>{
   const main=home.match(/<main[^>]*>([\s\S]*?)<\/main>/)[1];
   const names=[...main.matchAll(/<section\b[^>]*>/g)].map(m=>m[0].match(/id="([^"]+)"/)?.[1]||'hero');
-  assert.deepEqual(names,['hero','desktop','ios-trainer','ecosistema','inizia']);
+  assert.deepEqual(names,['hero','desktop','allenami','ios-trainer','ios-client','ecosistema','inizia']);
   assert.doesNotMatch(main,/class="desktop-chapter"|class="legal-copy"|id="download-card"/);
-  assert.match(main,/href="download\/">Scarica GymManager/);
+  assert.match(main,/href="download\/">Scarica Allenami Desktop/);
   assert.equal((home.match(/<footer\b/g)||[]).length,1);
 });
-test('public ecosystem retains real Desktop/Trainer evidence without advertising App Client',()=>{
+test('public ecosystem shows real Desktop, Allenami Trainer and Allenami Cliente screens',()=>{
   const eco=home.slice(home.indexOf('id="ecosistema"'),home.indexOf('id="inizia"'));
-  assert.equal((eco.match(/data-story-slide/g)||[]).length,3);
-  for(const token of ['04-workout-plan.webp','ios-trainer-workout.webp','Scheda assegnata','lo stesso account']) assert.ok(eco.includes(token),token);
-  assert.match(eco,/non è una promessa di sincronizzazione istantanea/);
-  assert.doesNotMatch(eco,/client-logo|App Client|Client iOS|app-client|<video|autoplay/);
+  assert.equal((eco.match(/data-story-slide/g)||[]).length,4);
+  for(const token of ['04-workout-plan.webp','allenami-trainer-client-card.webp','allenami-client-workout.webp','allenami-icon.webp','Scheda assegnata','Allenami Cliente']) assert.ok(eco.includes(token),token);
+  assert.match(eco,/non una sincronizzazione istantanea garantita/);
+  assert.doesNotMatch(eco,/client-logo|FitManager|Client iOS|Trainer iOS|ios-trainer-|<video|autoplay/);
 });
 
 function mount({reduced=false,narrow=false,failed=false}={}) {
