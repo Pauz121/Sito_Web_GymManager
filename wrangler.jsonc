@@ -1,13 +1,20 @@
 {
   "$schema": "https://unpkg.com/wrangler/config-schema.json",
   "name": "gym-manager",
+  "main": "worker/index.mjs",
   "compatibility_date": "2026-10-29",
   "build": {
     "command": "node scripts/validate-site.mjs && node scripts/prepare-public.mjs"
   },
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true,
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "none"
-  }
+  },
+  "routes": [
+    { "pattern": "allenami.net", "custom_domain": true },
+    { "pattern": "www.allenami.net", "custom_domain": true }
+  ]
 }
