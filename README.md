@@ -1,5 +1,9 @@
 # GymManager — sito pubblico
 
+## Dominio pubblico — 17 dicembre 2026
+
+Il Worker `gym-manager` risponde su **https://allenami.net** (Custom Domain Cloudflare, creato da `routes` in `wrangler.jsonc` al deploy). `www.allenami.net` è anch'esso un Custom Domain e fa redirect 301 su `allenami.net` tramite `worker/index.mjs` (che per il resto serve `dist` con `env.ASSETS`). `gym-manager.paolinob2.workers.dev` resta attivo come prima, così i vecchi link funzionano.
+
 ## Pubblicazione corrente — 29 ottobre 2026
 
 Destinazione verificata nel dashboard: Worker Cloudflare esistente `gym-manager`, repository `Pauz121/Sito_Web_GymManager`, branch production `main`, deploy automatico tramite `npx wrangler deploy`. URL HTTPS: https://gym-manager.paolinob2.workers.dev/ . Nessun nuovo progetto, dominio o segreto.
