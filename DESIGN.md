@@ -1,71 +1,71 @@
 ---
 name: GymManager website
-description: Presentazione pratica del prodotto nello stile caldo neutro, antracite e rosso esistente.
+description: Presentazione pratica del prodotto nello stile pastello del nuovo gestionale, con Pervinca come colore principale.
 colors:
-  accent: "#d9293f"
-  accent-dark: "#ae1f31"
-  accent-soft: "#fdebed"
-  ink: "#18181b"
-  ink-soft: "#5d5d65"
-  paper: "#f7f5f2"
-  paper-deep: "#ede9e4"
+  accent: "#5b63c0"
+  accent-dark: "#3e4596"
+  accent-soft: "#f0f1fc"
+  ink: "#2b2d42"
+  ink-soft: "#5d6078"
+  paper: "#fbfbfe"
+  paper-deep: "#ecedf8"
   white: "#ffffff"
-  line: "rgba(24, 24, 27, .12)"
+  line: "#dfe1ef"
 typography:
   display:
-    fontFamily: 'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+    fontFamily: 'Figtree, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
     fontSize: "clamp(3rem, 6.6vw, 5.9rem)"
     fontWeight: 700
     lineHeight: 0.99
-    letterSpacing: "-.058em"
+    letterSpacing: "-.035em"
   headline:
-    fontFamily: 'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+    fontFamily: 'Figtree, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
     fontSize: "clamp(2rem, 4vw, 3.35rem)"
     fontWeight: 700
     lineHeight: 1.06
-    letterSpacing: "-.045em"
+    letterSpacing: "-.03em"
   showcase-headline:
-    fontFamily: 'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+    fontFamily: 'Figtree, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
     fontSize: "clamp(2.2rem, 4.6vw, 3.6rem)"
     fontWeight: 700
     lineHeight: 1.08
     letterSpacing: "-.035em"
   desktop-display:
-    fontFamily: 'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+    fontFamily: 'Figtree, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
     fontSize: "clamp(2.6rem, 6vw, 5rem)"
     fontWeight: 700
     lineHeight: 1.04
     letterSpacing: "-.035em"
   desktop-headline:
-    fontFamily: 'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+    fontFamily: 'Figtree, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
     fontSize: "clamp(1.6rem, 3vw, 2.3rem)"
     fontWeight: 700
     lineHeight: 1.15
     letterSpacing: "-.025em"
   title:
-    fontFamily: 'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+    fontFamily: 'Figtree, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
     fontSize: "1.28rem"
     fontWeight: 700
     lineHeight: 1.65
     letterSpacing: "-.025em"
   body:
-    fontFamily: 'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+    fontFamily: 'Figtree, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
     fontSize: "16px"
     fontWeight: 400
     lineHeight: 1.65
   label:
-    fontFamily: 'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+    fontFamily: 'Figtree, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
     fontSize: ".75rem"
     fontWeight: 800
     lineHeight: 1.65
     letterSpacing: ".14em"
   button:
-    fontFamily: 'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+    fontFamily: 'Figtree, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
     fontSize: "16px"
     fontWeight: 800
     lineHeight: 1.2
   status:
-    fontFamily: 'Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+    fontFamily: 'Figtree, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
     fontSize: ".67rem"
     fontWeight: 900
     lineHeight: 1.65
@@ -100,16 +100,16 @@ components:
     rounded: "{rounded.button}"
     padding: "0 21px"
   button-primary-hover:
-    backgroundColor: "{colors.accent-dark}"
+    backgroundColor: "#4c54ad"
   button-secondary:
-    backgroundColor: "rgba(255,255,255,.66)"
+    backgroundColor: "{colors.white}"
     textColor: "{colors.ink}"
     typography: "{typography.button}"
     rounded: "{rounded.button}"
     padding: "0 21px"
   button-disabled:
-    backgroundColor: "#e6e3df"
-    textColor: "#85858b"
+    backgroundColor: "#e4e6f2"
+    textColor: "#777a92"
   text-link:
     textColor: "{colors.accent-dark}"
   showcase-nav:
@@ -118,14 +118,14 @@ components:
   showcase-nav-current:
     textColor: "{colors.accent-dark}"
   status:
-    backgroundColor: "#e7e4df"
-    textColor: "#606069"
+    backgroundColor: "#eff0f7"
+    textColor: "{colors.ink-soft}"
     typography: "{typography.status}"
     rounded: "{rounded.pill}"
     padding: "6px 10px"
   status-primary:
-    backgroundColor: "rgba(217,41,63,.2)"
-    textColor: "#ffc2ca"
+    backgroundColor: "rgba(255,255,255,.16)"
+    textColor: "{colors.white}"
   ecosystem-card:
     backgroundColor: "rgba(255,255,255,.6)"
     textColor: "{colors.ink}"
@@ -144,7 +144,7 @@ components:
   image-zoom-hover:
     textColor: "{colors.accent-dark}"
   desktop-frame:
-    backgroundColor: "rgba(255,255,255,.58)"
+    backgroundColor: "{colors.white}"
     rounded: "{rounded.frame}"
     padding: "13px"
   desktop-pending:
@@ -154,7 +154,18 @@ components:
     padding: "36px"
 ---
 
-# Design System: GymManager website
+# Design System: sito Allenami
+
+## Aspetto corrente (22 dicembre 2026)
+
+Il sito usa la stessa identità del nuovo gestionale Allenami Desktop. Questa sezione e il frontmatter **prevalgono** sulle descrizioni storiche più in basso, che parlano ancora di carta calda, antracite e rosso; anche `.impeccable/design.json` è storico.
+
+- **Colori:** Pervinca `#5b63c0` per azioni e parole evidenziate, Pervinca scuro `#3e4596` per link e testo piccolo, lavanda `#ecedf8` per testata, fasce e footer, `#fbfbfe` per la pagina.
+- **Famiglie pastello**, sempre fondo chiaro più testo della stessa famiglia: viola `#f2ecfb`/`#6a4a9c`, blu `#e8f2fb`/`#2f6391`, verde `#e6f5ee`/`#2a6f52`, pesca `#fdeee4`/`#94502a`. Sono le stesse delle schede della Dashboard.
+- **Carattere:** Figtree, distribuito dal sito in `assets/fonts/figtree-latin.woff2` (licenza OFL inclusa). Nessun servizio esterno.
+- **Niente fasce nere** né occhielli in maiuscolo spaziato: le etichette sono in minuscolo, come nel gestionale.
+- **Il rosso resta solo** nell'icona Allenami e nelle schermate dell'app per telefono, che non è stata ridisegnata.
+- **Schermate del gestionale:** `assets/screenshots/gestionale-*.webp`, 2000x1250, dati inventati, provenienza in `assets/desktop-showcase-manifest.json`.
 
 <!-- Extraction audit: GYM-WEBSITE-DESKTOP-DOC-20261026-001. Snapshot 2026-10-26. Sources: assets/css/styles.css, assets/css/desktop.css, assets/css/legal.css, index.html, download.html, scripts/desktop-render.mjs. Documentation only; no application, database or deployment change. -->
 

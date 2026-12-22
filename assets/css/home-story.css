@@ -18,14 +18,20 @@
 .scroll-story { position: relative; border-top: 1px solid var(--line); }
 .workflow-intro { padding-block: 74px 40px; }
 .workflow-intro h2 { margin: 0 0 24px; font-size: clamp(1.6rem,3vw,2.4rem); line-height: 1.2; letter-spacing: -.03em; }
-.workflow-intro ol { display: flex; flex-wrap: wrap; gap: 16px 40px; margin: 0; padding-left: 24px; color: var(--ink-soft); }
-.workflow-intro li { padding-left: 4px; }
+.workflow-intro ol { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.workflow-intro li { padding: 20px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--white); font-weight: 600; line-height: 1.35; counter-increment: step; }
+.workflow-intro li::before { display: grid; place-items: center; width: 36px; height: 36px; margin-bottom: 18px; border-radius: 12px; color: var(--accent-dark); background: #dfe2f8; font-weight: 800; content: counter(step); }
+.workflow-intro li:nth-child(2)::before { color: var(--violet); background: var(--violet-soft); }
+.workflow-intro li:nth-child(3)::before { color: var(--blue); background: var(--blue-soft); }
+.workflow-intro li:nth-child(4)::before { color: var(--green); background: var(--green-soft); }
+.workflow-intro li:nth-child(5)::before { color: var(--peach); background: var(--peach-soft); }
+@media (max-width:959px) { .workflow-intro ol { grid-template-columns: minmax(0,1fr); gap: 10px; } .workflow-intro li { display: flex; align-items: center; gap: 14px; padding: 12px 16px; } .workflow-intro li::before { flex: 0 0 36px; margin: 0; } }
 .ecosystem-story { border-top: 0; }
 .ecosystem-transfer { display: none; }
 .is-scroll-enhanced .ecosystem-transfer { display: block; position: relative; height: 104px; margin-bottom: 12px; }
 .ecosystem-transfer::before { position: absolute; top: 70px; inset-inline: 0; height: 1px; background: var(--line); content: ''; }
 .ecosystem-transfer__nodes { display: flex; justify-content: space-between; gap: 24px; color: var(--ink-soft); font-size: .85rem; font-weight: 700; }
-.ecosystem-transfer__tile { position: absolute; top: 46px; left: 0; width: 180px; min-height: 44px; padding: 10px 16px; background: var(--ink); border-radius: 12px; color: var(--white); text-align: center; font-size: .85rem; transform: translate3d(var(--transfer-x,0px),0,0); }
+.ecosystem-transfer__tile { position: absolute; top: 46px; left: 0; width: 180px; min-height: 44px; padding: 10px 16px; background: var(--accent); border-radius: 12px; color: var(--white); text-align: center; font-size: .85rem; transform: translate3d(var(--transfer-x,0px),0,0); }
 .ecosystem-visual { display: grid; place-items: center; min-height: 340px; }
 .ecosystem-visual--desktop > figure { width: 100%; }
 .ecosystem-phone { padding: 6px; border: 2px solid var(--ink); border-radius: 26px; background: var(--ink); }
@@ -166,21 +172,20 @@
   .is-scroll-enhanced .story-counter, .is-scroll-enhanced .story-steps { display: none; }
 }
 
-/* Allenami introduction: dark band echoing the app's store identity. */
-.allenami-intro { color: var(--white); background: radial-gradient(circle at 18% 20%, rgba(217,41,63,.35), transparent 30rem), linear-gradient(135deg, #131316, #2a1218 70%, #4a1220); }
+/* Allenami introduction: pastel band; the app icon keeps its own identity. */
+.allenami-intro { background: linear-gradient(135deg, #dfe2f8, #f2ecfb 60%, #fdeee4); }
 .allenami-intro__layout { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); align-items: center; gap: clamp(40px,7vw,96px); }
 .allenami-intro__brand { display: flex; align-items: center; gap: 32px; }
-.allenami-intro__brand img { width: clamp(120px,14vw,190px); height: auto; border-radius: 22%; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
-.allenami-intro__claim { margin: 0; font-size: clamp(2rem,4vw,3.3rem); font-weight: 900; line-height: .98; letter-spacing: -.02em; text-transform: uppercase; }
-.allenami-intro__claim em { font-style: normal; color: #ff4a5f; }
-.allenami-intro .eyebrow { color: #ff9daa; }
+.allenami-intro__brand img { width: clamp(120px,14vw,190px); height: auto; border-radius: 22%; box-shadow: var(--shadow); }
+.allenami-intro__claim { margin: 0; font-size: clamp(2rem,4vw,3.3rem); font-weight: 800; line-height: 1.02; letter-spacing: -.03em; }
+.allenami-intro__claim em { font-style: normal; color: var(--accent); }
 .allenami-intro h2 { margin: 0 0 20px; font-size: clamp(2rem,4.2vw,3.3rem); line-height: 1.08; letter-spacing: -.035em; text-wrap: balance; }
-.allenami-intro__copy > p { max-width: 60ch; color: rgba(255,255,255,.78); font-size: 1.05rem; }
+.allenami-intro__copy > p { max-width: 60ch; color: #4f526b; font-size: 1.05rem; }
 .allenami-intro__roles { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; margin-top: 32px; }
-.allenami-intro__roles a { display: grid; gap: 6px; padding: 20px 22px; border: 1px solid rgba(255,255,255,.16); border-radius: var(--radius-md); background: rgba(255,255,255,.06); color: inherit; text-decoration: none; transition: border-color 200ms, background 200ms; }
-.allenami-intro__roles a:hover, .allenami-intro__roles a:focus-visible { border-color: #ff4a5f; background: rgba(255,255,255,.1); }
+.allenami-intro__roles a { display: grid; gap: 6px; padding: 20px 22px; border: 1px solid transparent; border-radius: var(--radius-md); background: var(--white); color: inherit; text-decoration: none; transition: border-color 200ms, background 200ms; }
+.allenami-intro__roles a:hover, .allenami-intro__roles a:focus-visible { border-color: var(--accent); }
 .allenami-intro__roles strong { font-size: 1.05rem; }
-.allenami-intro__roles strong::after { content: " →"; color: #ff4a5f; }
-.allenami-intro__roles span { color: rgba(255,255,255,.72); font-size: .9rem; }
+.allenami-intro__roles strong::after { content: " →"; color: var(--accent); }
+.allenami-intro__roles span { color: var(--ink-soft); font-size: .9rem; }
 @media (max-width:959px) { .allenami-intro__layout { grid-template-columns: minmax(0,1fr); } }
 @media (max-width:560px) { .allenami-intro__roles { grid-template-columns: minmax(0,1fr); } .allenami-intro__brand { gap: 20px; } }

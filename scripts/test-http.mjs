@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { canonicalPages } from './site-pages.mjs';
 const base = `http://127.0.0.1:${Number(process.env.GYMMANAGER_SITE_PORT || 8765)}`;
-for (const path of ['/', '/funzionalita.html', '/download.html', '/privacy/', '/support/', '/privacy/index.html', '/support/index.html', '/assets/css/legal.css', '/assets/css/desktop.css', '/assets/screenshots/05-body-focus.webp']) {
+for (const path of ['/', '/funzionalita.html', '/download.html', '/privacy/', '/support/', '/privacy/index.html', '/support/index.html', '/assets/css/legal.css', '/assets/css/desktop.css', '/assets/screenshots/gestionale-muscoli.webp']) {
   const response = await fetch(base + path);
   assert.equal(response.status, 200, path);
   await response.arrayBuffer();
@@ -22,7 +22,7 @@ for (const route of canonicalPages) {
     assert.equal((await fetch(base+bare)).status,200);
   }
 }
-const video = base + '/assets/screenshots/04-workout-plan.webp';
+const video = base + '/assets/screenshots/gestionale-scheda.webp';
 const full = await fetch(video, { method: 'HEAD' });
 assert.equal(full.status, 200);
 assert.equal(full.headers.get('content-type'), 'image/webp');

@@ -102,7 +102,7 @@ export function renderHomeEcosystem({ includeClient = siteFeatures.clientMarketi
 }
 export function renderHomeDesktopStory() {
   return renderScrollStory({
-    id:'desktop', title:'Il tuo lavoro prende forma.', description:'Dalla prima visione della giornata al percorso della persona. Scorri per entrare nel gestionale: schermate reali, solo dati DEMO.',
+    id:'desktop', title:'Il tuo lavoro prende forma.', description:'Dalla prima visione della giornata al percorso della persona. Scorri per entrare nel gestionale: schermate reali, con dati inventati.',
     slides:homeDesktopSlugs.map(slug => {
       const feature=desktopFeatures.find(item=>item.slug===slug);
       const ratio=feature.heroImage.width/feature.heroImage.height;
