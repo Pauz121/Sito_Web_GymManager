@@ -2,7 +2,7 @@ import { posix } from 'node:path';
 import { pages, renderSitePages } from './site-pages.mjs';
 export { pages, renderSitePages } from './site-pages.mjs';
 
-export const isPublicAsset = path => /^assets\/(?:brand\/[\w.-]+\.(?:webp|png)|css\/[\w.-]+\.css|js\/[\w.-]+\.js|screenshots\/[\w.-]+\.webp|videos\/[\w.-]+\.(?:mp4|vtt))$/.test(path);
+export const isPublicAsset = path => /^assets\/(?:brand\/[\w.-]+\.(?:webp|png)|css\/[\w.-]+\.css|fonts\/[\w.-]+\.woff2|js\/[\w.-]+\.js|screenshots\/[\w.-]+\.webp|videos\/[\w.-]+\.(?:mp4|vtt))$/.test(path);
 
 // Relative URLs keep project-subdirectory hosting (e.g. GitHub Pages) working.
 export function localTarget(page, href) {

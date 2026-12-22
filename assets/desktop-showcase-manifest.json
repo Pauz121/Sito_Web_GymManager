@@ -1,16 +1,173 @@
 {
   "kind": "real-product-screenshots-not-generated-ui",
-  "privacy": "Visually reviewed original footage and selected frames. Trainer Demo and explicitly synthetic DEMO client records only in all newly extracted images. Existing selected Client/Workout/Nutrition/Progress demo screens reviewed and reused. No screenshot of client notes substituted for global Agenda.",
-  "newImages": [
-    {"path":"assets/screenshots/desktop-dashboard.webp","source":"Prima registrazione.mp4","timestamp":0,"sourceSha256":"d465055599af9c97c12953390c681baed29ca8ad5ddb5044574f7fb52c8b7cda","width":1600,"height":828,"sha256":"008b0d0495c2d048dedbca886e6edac025b8c6634a5afee201d390899b577eaa"},
-    {"path":"assets/screenshots/desktop-allenamenti.webp","source":"Prima registrazione.mp4","timestamp":86,"sourceSha256":"d465055599af9c97c12953390c681baed29ca8ad5ddb5044574f7fb52c8b7cda","width":1400,"height":726,"sha256":"9a2cd01ad2ff16e05e8868e33b175faebb4d6d8f03a68ceb960eb0351b27aea9"},
-    {"path":"assets/screenshots/desktop-pagamenti.webp","source":"Seconda registrazione.mp4","timestamp":46,"sourceSha256":"6641a464b2dcadf4d1bd98b0e2bb51e692e85b47dd2f54abd1c2408893a3411b","width":1600,"height":820,"sha256":"8c8f60a757de16a517255e251ea884569a77d49626d85b9af847d52d0cbd1c57"},
-    {"path":"assets/screenshots/desktop-agenda.webp","source":"User supplied Agenda screenshot 2026-10-26","sourceSha256":"48b69cd6522ee7a9dfcac15bdc783e74fd52635baeeadc7c336374d76ebaa567","width":1416,"height":881,"sha256":"8f210e1d5698e2c67b389bd5f4ac0024c86ba57664299d2ac54cfc8ae23e2c49","encoding":"lossless WebP, original unmodified"}
+  "capturedAt": "2026-12-22",
+  "source": "Interfaccia reale del nuovo gestionale Allenami Desktop (0.1.23), aperta nel browser con l'anteprima a dati inventati. Nessun database, nessun cliente vero.",
+  "privacy": "Trainer, clienti, recapiti, misure e importi sono inventati. I video inviati dai clienti non compaiono: la relativa informativa privacy non è ancora pubblicata.",
+  "processing": "Finestra 1440x900 a densità 2, data fissata al 15 dicembre 2026, numero di versione e barra dell'anteprima nascosti, ridotte a 2000x1250 WebP qualità 84.",
+  "images": [
+    {
+      "path": "assets/screenshots/gestionale-agenda.webp",
+      "width": 2000,
+      "height": 1250,
+      "sha256": "55e7cdfd6f278892bdb14089f37bb90dd14d36746ab4e91d5c23d4f8d85a6482"
+    },
+    {
+      "path": "assets/screenshots/gestionale-alimentazione.webp",
+      "width": 2000,
+      "height": 1250,
+      "sha256": "8fe39857cc2d2903ae124a6810c0d8f9316c034dc37ea8697759b22d3fbee1a7"
+    },
+    {
+      "path": "assets/screenshots/gestionale-calendario-mese.webp",
+      "width": 2000,
+      "height": 1250,
+      "sha256": "5f5652d9be71204e4e19f1fe4b8c8b69fcfb59de8aceed7084d40454a865b7f3"
+    },
+    {
+      "path": "assets/screenshots/gestionale-check-studio.webp",
+      "width": 2000,
+      "height": 1250,
+      "sha256": "786f94c1de25c8be4ad1f63b85bc176970644b3e7d7c0f932658f9c11da8e4c3"
+    },
+    {
+      "path": "assets/screenshots/gestionale-cliente.webp",
+      "width": 2000,
+      "height": 1250,
+      "sha256": "3e2f804345d00bceadaa545442409ece8528aeb2c5af92db632401590b687dfa"
+    },
+    {
+      "path": "assets/screenshots/gestionale-clienti.webp",
+      "width": 2000,
+      "height": 1250,
+      "sha256": "40623d13bf302b9c69813efe2ba2f065f57a9b46184dce0da0ff03a123b2de12"
+    },
+    {
+      "path": "assets/screenshots/gestionale-dashboard-completa.webp",
+      "width": 2000,
+      "height": 1250,
+      "sha256": "458f5628c257a39ae0079ecb1263cf437a38ac245fc792e96495d6437044b2b8"
+    },
+    {
+      "path": "assets/screenshots/gestionale-dashboard.webp",
+      "width": 2000,
+      "height": 1250,
+      "sha256": "5f949621a3914fb08891029918ca7e25c1f18d37978555a11de71dcfec4fc40c"
+    },
+    {
+      "path": "assets/screenshots/gestionale-lezioni.webp",
+      "width": 2000,
+      "height": 1250,
+      "sha256": "0a53c63c334af65248ec900cb06af3e533aad5bffacba11d23251027638342e2"
+    },
+    {
+      "path": "assets/screenshots/gestionale-linee.webp",
+      "width": 2000,
+      "height": 1250,
+      "sha256": "c4cdded4d71248eb1154d89d3e43e4b4fd12009202cd1ee8c84a6997cd74aa17"
+    },
+    {
+      "path": "assets/screenshots/gestionale-muscoli.webp",
+      "width": 2000,
+      "height": 1250,
+      "sha256": "201a279f4fbc9fee2d6b459882def5ef3dba08d44fdc299bcf75de58384b517b"
+    },
+    {
+      "path": "assets/screenshots/gestionale-pagamenti-cliente.webp",
+      "width": 2000,
+      "height": 1250,
+      "sha256": "92e1062c2b6ebff63d457afaceb3acc06cd0c8b283e964879702faa8702ee80d"
+    },
+    {
+      "path": "assets/screenshots/gestionale-pagamenti.webp",
+      "width": 2000,
+      "height": 1250,
+      "sha256": "c390d95751f8786d3956ad866b2c980536aa7c8e7801384fe54350c6962be752"
+    },
+    {
+      "path": "assets/screenshots/gestionale-pasti.webp",
+      "width": 2000,
+      "height": 1250,
+      "sha256": "831fed1041062429eec762b4f252da0a47b79745d4ba7fd72cec4bcf38842e77"
+    },
+    {
+      "path": "assets/screenshots/gestionale-progressi-grafici.webp",
+      "width": 2000,
+      "height": 1250,
+      "sha256": "f9412116fde370134cd739003ecdf65a92f5d9a04064fb24fa5920a6ee0c4a1e"
+    },
+    {
+      "path": "assets/screenshots/gestionale-progressi.webp",
+      "width": 2000,
+      "height": 1250,
+      "sha256": "5c45af736d45e2a599951ac1617949d0637a0010dae997097097389448b8f275"
+    },
+    {
+      "path": "assets/screenshots/gestionale-questionario.webp",
+      "width": 2000,
+      "height": 1250,
+      "sha256": "2c5b54ecd0ced07b45545687aba2519aa8f62e01351346d9a40e591bcf92947d"
+    },
+    {
+      "path": "assets/screenshots/gestionale-scheda.webp",
+      "width": 2000,
+      "height": 1250,
+      "sha256": "cd7de0be44589c38747a46c9e43de75679ae52ba2eeeac157f73f256f4f1734a"
+    },
+    {
+      "path": "assets/screenshots/gestionale-volume.webp",
+      "width": 2000,
+      "height": 1250,
+      "sha256": "95fe47cce52183c9ee4d55b8159b3118f0c213c520be4db7115e2dc9dcdb0a9a"
+    }
   ],
-  "reusedImages": ["assets/screenshots/12-client-demo.webp","assets/screenshots/04-workout-plan.webp","assets/screenshots/07-nutrition-overview.webp","assets/screenshots/10-progress.webp","assets/screenshots/05-body-focus.webp","assets/screenshots/08-nutrition-client-plan.webp"],
-  "reusedProvenance": "assets/media-manifest.json",
-  "newImageOriginMetadata": "Three prior .webp.json sidecars from Impeccable embed-prompt, plus explicit source sidecar for user supplied lossless Agenda. Sidecars/manifests excluded from public dist; no UI generated.",
   "pending": [],
-  "originalsModified": false,
-  "videosInPublicOutput": 0
+  "superseded": {
+    "note": "Schermate precedenti conservate nel repository, non pubblicate.",
+    "newImages": [
+      {
+        "path": "assets/screenshots/desktop-dashboard.webp",
+        "source": "Prima registrazione.mp4",
+        "timestamp": 0,
+        "sourceSha256": "d465055599af9c97c12953390c681baed29ca8ad5ddb5044574f7fb52c8b7cda",
+        "width": 1600,
+        "height": 828,
+        "sha256": "008b0d0495c2d048dedbca886e6edac025b8c6634a5afee201d390899b577eaa"
+      },
+      {
+        "path": "assets/screenshots/desktop-allenamenti.webp",
+        "source": "Prima registrazione.mp4",
+        "timestamp": 86,
+        "sourceSha256": "d465055599af9c97c12953390c681baed29ca8ad5ddb5044574f7fb52c8b7cda",
+        "width": 1400,
+        "height": 726,
+        "sha256": "9a2cd01ad2ff16e05e8868e33b175faebb4d6d8f03a68ceb960eb0351b27aea9"
+      },
+      {
+        "path": "assets/screenshots/desktop-pagamenti.webp",
+        "source": "Seconda registrazione.mp4",
+        "timestamp": 46,
+        "sourceSha256": "6641a464b2dcadf4d1bd98b0e2bb51e692e85b47dd2f54abd1c2408893a3411b",
+        "width": 1600,
+        "height": 820,
+        "sha256": "8c8f60a757de16a517255e251ea884569a77d49626d85b9af847d52d0cbd1c57"
+      },
+      {
+        "path": "assets/screenshots/desktop-agenda.webp",
+        "source": "User supplied Agenda screenshot 2026-10-26",
+        "sourceSha256": "48b69cd6522ee7a9dfcac15bdc783e74fd52635baeeadc7c336374d76ebaa567",
+        "width": 1416,
+        "height": 881,
+        "sha256": "8f210e1d5698e2c67b389bd5f4ac0024c86ba57664299d2ac54cfc8ae23e2c49",
+        "encoding": "lossless WebP, original unmodified"
+      }
+    ],
+    "reusedImages": [
+      "assets/screenshots/12-client-demo.webp",
+      "assets/screenshots/04-workout-plan.webp",
+      "assets/screenshots/07-nutrition-overview.webp",
+      "assets/screenshots/10-progress.webp",
+      "assets/screenshots/05-body-focus.webp",
+      "assets/screenshots/08-nutrition-client-plan.webp"
+    ]
+  }
 }

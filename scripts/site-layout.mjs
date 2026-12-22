@@ -46,9 +46,10 @@ export function renderLayout(route, main) {
   <meta property="og:site_name" content="Allenami">
   <meta property="og:url" content="${absoluteUrl(route.path)}">
   <link rel="canonical" href="${absoluteUrl(route.path)}">
-  <meta name="theme-color" content="#18181b">
+  <meta name="theme-color" content="#ecedf8">
   <link rel="icon" href="${asset('brand/favicon.png')}" type="image/png">
   <link rel="apple-touch-icon" href="${asset('brand/apple-touch-icon.png')}">
+  <link rel="preload" href="${asset('fonts/figtree-latin.woff2')}" as="font" type="font/woff2" crossorigin>
   ${['styles', ...(route.styles || [])].map(name => `<link rel="stylesheet" href="${asset('css/' + name + '.css')}">`).join('\n  ')}
   ${['site', ...(route.scripts || [])].map(name => `<script defer src="${asset('js/' + name + '.js')}"></script>`).join('\n  ')}
 </head>

@@ -94,7 +94,7 @@ test('essential light/dark text and button palette meets 4.5:1 contrast', () => 
     const rgb = hex.match(/\w\w/g).map(value => parseInt(value, 16) / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
     return .2126 * rgb[0] + .7152 * rgb[1] + .0722 * rgb[2];
   }
-  for (const [foreground, background] of [['5d5d65', 'f7f5f2'], ['ae1f31', 'f7f5f2'], ['ffffff', 'd9293f'], ['ff9daa', '18181b'], ['d7d7de', '18181b'], ['c7c7cf', '252529'], ['9999a3', '121214']]) {
+  for (const [foreground, background] of [['5d6078', 'fbfbfe'], ['5d6078', 'ecedf8'], ['3e4596', 'fbfbfe'], ['3e4596', 'dfe2f8'], ['ffffff', '5b63c0'], ['4f526b', 'dfe2f8'], ['4f526b', 'fdeee4'], ['6a4a9c', 'f2ecfb'], ['2f6391', 'e8f2fb'], ['2a6f52', 'e6f5ee'], ['94502a', 'fdeee4']]) {
     const a = luminance(foreground), b = luminance(background);
     assert.ok((Math.max(a, b) + .05) / (Math.min(a, b) + .05) >= 4.5, `${foreground} on ${background}`);
   }

@@ -15,7 +15,7 @@ const home = documents.get('index.html');
 const desktop = documents.get('desktop/index.html');
 const download = documents.get('download/index.html');
 const expected = ['dashboard','clienti','allenamenti','agenda','schede-allenamento','alimentazione','progressi','pagamenti'];
-test('final dark CTA keeps small text and keyboard focus legible at both gradient endpoints', async () => {
+test('final CTA keeps small text and keyboard focus legible at both gradient endpoints', async () => {
   const css = await readFile(join(root, 'assets/css/styles.css'), 'utf8');
   const text = css.match(/\.cta-panel \.eyebrow\s*\{\s*color:\s*(#[a-f0-9]{6});\s*\}/i)?.[1];
   const focus = css.match(/\.cta-panel :focus-visible\s*\{\s*outline-color:\s*(#[a-f0-9]{6});\s*\}/i)?.[1];
@@ -88,7 +88,7 @@ test('Home keeps its opening and places the large mockup after both original but
 });
 test('all existing functionality topics survive inside corresponding chapters', () => {
   for (const key of ['clienti','questionari','allenamento','body-focus','nutrizione','modelli','progressioni','progressi','organizzazione','pagamenti']) assert.ok(desktop.includes('id="feature-' + key + '"'), key);
-  for (const term of ['Questionario iniziale','Standard','Body Focus','Progressioni']) assert.ok(desktop.includes(term),term);
+  for (const term of ['Questionario iniziale','Standard','Muscoli allenati','Progressioni']) assert.ok(desktop.includes(term),term);
 });
 test('all primary screenshots have true WebP dimensions; no Agenda pending placeholder remains', async () => {
   let total = 0;
@@ -105,13 +105,13 @@ test('all primary screenshots have true WebP dimensions; no Agenda pending place
   assert.ok(total < 1000000);
   assert.doesNotMatch(desktop,/Anteprima in preparazione|Manca una cattura reale/);
 });
-test('user Agenda screenshot is losslessly represented, provenance explicit and source untouched', async () => {
-  const path = join(root,'assets/screenshots/desktop-agenda.webp');
-  const hash = createHash('sha256').update(await readFile(path)).digest('hex');
-  assert.equal(hash,'8f210e1d5698e2c67b389bd5f4ac0024c86ba57664299d2ac54cfc8ae23e2c49');
+test('every published gestionale screenshot is documented and matches its recorded hash', async () => {
   const manifest = JSON.parse(await readFile(join(root,'assets/desktop-showcase-manifest.json'),'utf8'));
   assert.equal(manifest.pending.length,0);
-  assert.ok(manifest.newImages.some(image => image.path.endsWith('desktop-agenda.webp') && image.sourceSha256 === '48b69cd6522ee7a9dfcac15bdc783e74fd52635baeeadc7c336374d76ebaa567'));
+  const recorded = new Map(manifest.images.map(image => [image.path, image]));
+  const published = [...await publicFiles(root)].filter(file => file.startsWith('assets/screenshots/gestionale-'));
+  assert.deepEqual([...recorded.keys()].sort(), published.sort());
+  for (const file of published) assert.equal(createHash('sha256').update(await readFile(join(root,file))).digest('hex'), recorded.get(file).sha256, file);
 });
 test('all route IDs and local anchors resolve without duplicates', () => {
   for (const [route,html] of documents) {
@@ -125,7 +125,9 @@ test('full content is prerendered and build output matches the source model exac
   assert.equal(renderDesktopOverview(),renderDesktopOverview());
   const files = await publicFiles(root);
   for (const file of files) assert.doesNotMatch(file,/\.md$|\.json$|\.mjs$|^content\/|^\.impeccable|\.mp4$|\.vtt$/);
-  assert.ok(files.has('assets/screenshots/desktop-agenda.webp'));
+  assert.ok(files.has('assets/screenshots/gestionale-agenda.webp'));
+  assert.ok(files.has('assets/fonts/figtree-latin.woff2'));
+  for (const file of files) if (file.startsWith('assets/screenshots/')) assert.match(file,/\/(?:gestionale|allenami)-/,'superseded screenshot published: ' + file);
   assert.equal(escapeHtml('<img src=x onerror="alert(1)">'),'&lt;img src=x onerror=&quot;alert(1)&quot;&gt;');
 });
 test('legacy relative targets remain valid under project-prefix static hosting', () => {

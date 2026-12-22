@@ -1,5 +1,9 @@
 # GymManager — sito pubblico
 
+## Nuovo aspetto — 22 dicembre 2026
+
+Stile e schermate allineati al nuovo gestionale Allenami Desktop: vedi la sezione “Aspetto corrente” di [DESIGN.md](DESIGN.md). Le schermate precedenti restano nel repository ma non vengono pubblicate. Unire su `main` pubblica subito il sito: farlo solo quando la versione del gestionale con il nuovo aspetto è scaricabile.
+
 ## Dominio pubblico — 17 dicembre 2026
 
 Il Worker `gym-manager` risponde su **https://allenami.net** (Custom Domain Cloudflare, creato da `routes` in `wrangler.jsonc` al deploy). `www.allenami.net` è anch'esso un Custom Domain e fa redirect 301 su `allenami.net` tramite `worker/index.mjs` (che per il resto serve `dist` con `env.ASSETS`). `gym-manager.paolinob2.workers.dev` resta attivo come prima, così i vecchi link funzionano.

@@ -46,7 +46,7 @@ test('public Home keeps hero and Desktop, then presents Allenami for Trainer and
 test('public ecosystem shows real Desktop, Allenami Trainer and Allenami Cliente screens',()=>{
   const eco=home.slice(home.indexOf('id="ecosistema"'),home.indexOf('id="inizia"'));
   assert.equal((eco.match(/data-story-slide/g)||[]).length,4);
-  for(const token of ['04-workout-plan.webp','allenami-trainer-client-card.webp','allenami-client-workout.webp','allenami-icon.webp','Scheda assegnata','Allenami Cliente']) assert.ok(eco.includes(token),token);
+  for(const token of ['gestionale-scheda.webp','allenami-trainer-client-card.webp','allenami-client-workout.webp','allenami-icon.webp','Scheda assegnata','Allenami Cliente']) assert.ok(eco.includes(token),token);
   assert.match(eco,/non una sincronizzazione istantanea garantita/);
   assert.doesNotMatch(eco,/client-logo|FitManager|Client iOS|Trainer iOS|ios-trainer-|<video|autoplay/);
 });
