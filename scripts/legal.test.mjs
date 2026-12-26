@@ -100,9 +100,9 @@ test('every public page shows only the Allenami brand, never GymManager', async 
   const brand = home.match(/<a class="brand"[\s\S]*?<\/a>/)[0];
   assert.match(brand,/allenami-logo\.webp/); assert.match(brand,/<span>ALLENAMI<\/span>/);
 });
-test('cookie policy explains no consent banner is needed and lists only technical cookies', () => {
+test('cookie policy lists the technical cookie and consent-only statistics', () => {
   const html = section('cookie');
-  for (const term of ['profilazione','Google Analytics','Linee guida del Garante','10 giugno 2021','Cloudflare','api.github.com','localStorage']) assert.ok(html.includes(term),term);
+  for (const term of ['profilazione','Google Analytics','Linee guida del Garante','10 giugno 2021','Cloudflare','api.github.com','localStorage','allenami_cookie','Cloudflare Web Analytics','Preferenze cookie']) assert.ok(html.includes(term),term);
   assert.match(section('privacy'),/href="..\/cookie\/"/);
 });
 test('allenami.net domain: canonical, og:url, sitemap and robots', () => {

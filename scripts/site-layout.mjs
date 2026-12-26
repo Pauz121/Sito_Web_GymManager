@@ -12,7 +12,7 @@ export const allRoutes = [
   { key: 'privacy', path: 'privacy/index.html', label: 'Privacy', title: 'Privacy Policy — Allenami', description: 'Informativa privacy di Allenami: quali dati usano l’app Allenami per Trainer e Clienti e il gestionale Allenami Desktop, perché, per quanto tempo e come esercitare i tuoi diritti.', styles: ['legal'], legal: true },
   { key: 'support', path: 'support/index.html', label: 'Supporto', title: 'Supporto — Allenami', description: 'Assistenza per l’app Allenami e il gestionale Allenami Desktop: accesso, collegamento Trainer–Cliente, corse GPS, account e privacy.', styles: ['legal'], legal: true },
   { key: 'terms', path: 'termini/index.html', label: 'Termini', title: 'Termini di utilizzo — Allenami', description: 'Termini e condizioni d’uso dell’app Allenami e del gestionale Allenami Desktop.', styles: ['legal'], legal: true },
-  { key: 'cookie', path: 'cookie/index.html', label: 'Cookie', title: 'Cookie Policy — Allenami', description: 'Quali cookie usa il sito Allenami: nessun cookie di profilazione, pubblicità o statistica, solo eventuali cookie tecnici di sicurezza.', styles: ['legal'], legal: true },
+  { key: 'cookie', path: 'cookie/index.html', label: 'Cookie', title: 'Cookie Policy — Allenami', description: 'Quali cookie usa il sito Allenami: solo cookie tecnici, nessuna pubblicità o profilazione e statistiche sulle visite solo con il tuo consenso.', styles: ['legal'], legal: true },
   { key: 'delete', path: 'elimina-account/index.html', label: 'Elimina account', title: 'Elimina account — Allenami', description: 'Come eliminare l’account Allenami e i dati collegati, dall’app o via email senza reinstallarla.', styles: ['legal'], legal: true }
 ];
 export const routes = allRoutes.filter(route => route.key !== 'client' || siteFeatures.clientMarketing);
@@ -29,7 +29,7 @@ export function renderHeader(route) {
   return `<header class="site-header"><nav class="nav container" aria-label="Navigazione principale">${brand(route.path)}<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Apri il menu"><span></span></button><div class="nav-links" id="nav-links">${routes.filter(item => !item.legal).map(item => `<a${item.key === 'download' ? ' class="button button--primary"' : ''} href="${relativeUrl(route.path,item.path)}"${item.key === route.key ? ' aria-current="page"' : ''}>${e(item.label)}</a>`).join('')}</div></nav></header>`;
 }
 export function renderFooter(route) {
-  return `<footer class="site-footer"><div class="footer-grid container"><div class="footer-brand">${brand(route.path)}<p>Allenami: gestionale Desktop e app per Personal Trainer e i loro Clienti.</p><p class="footer-contact">Contatti: <a href="mailto:Paolinob2@libero.it">Paolinob2@libero.it</a> · PEC <a href="mailto:bottiglierip24@pec.it">bottiglierip24@pec.it</a></p></div><nav class="footer-links" aria-label="Navigazione footer">${routes.map(item => `<a href="${relativeUrl(route.path,item.path)}"${item.key === route.key ? ' aria-current="page"' : ''}>${e(item.label)}</a>`).join('')}</nav></div><div class="footer-bottom container"><span>© <span data-year></span> Allenami · Paolino Bottiglieri</span><span>Nessuna pubblicità, nessun tracciamento.</span></div></footer>`;
+  return `<footer class="site-footer"><div class="footer-grid container"><div class="footer-brand">${brand(route.path)}<p>Allenami: gestionale Desktop e app per Personal Trainer e i loro Clienti.</p><p class="footer-contact">Contatti: <a href="mailto:Paolinob2@libero.it">Paolinob2@libero.it</a> · PEC <a href="mailto:bottiglierip24@pec.it">bottiglierip24@pec.it</a></p></div><nav class="footer-links" aria-label="Navigazione footer">${routes.map(item => `<a href="${relativeUrl(route.path,item.path)}"${item.key === route.key ? ' aria-current="page"' : ''}>${e(item.label)}</a>`).join('')}</nav></div><div class="footer-bottom container"><span>© <span data-year></span> Allenami · Paolino Bottiglieri</span><button class="cookie-settings" type="button" data-cookie-settings hidden>Preferenze cookie</button><span>Nessuna pubblicità. Statistiche solo con il tuo consenso.</span></div></footer>`;
 }
 export function renderLayout(route, main) {
   const asset = target => relativeUrl(route.path, 'assets/' + target);
@@ -51,7 +51,7 @@ export function renderLayout(route, main) {
   <link rel="apple-touch-icon" href="${asset('brand/apple-touch-icon.png')}">
   <link rel="preload" href="${asset('fonts/figtree-latin.woff2')}" as="font" type="font/woff2" crossorigin>
   ${['styles', ...(route.styles || [])].map(name => `<link rel="stylesheet" href="${asset('css/' + name + '.css')}">`).join('\n  ')}
-  ${['site', ...(route.scripts || [])].map(name => `<script defer src="${asset('js/' + name + '.js')}"></script>`).join('\n  ')}
+  ${['site', 'cookie-consent', ...(route.scripts || [])].map(name => `<script defer src="${asset('js/' + name + '.js')}"></script>`).join('\n  ')}
 </head>
 <body class="${route.legal ? 'legal-page' : 'route-' + route.key}" id="top">
   <a class="skip-link" href="#contenuto">Vai al contenuto</a>
