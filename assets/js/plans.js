@@ -23,8 +23,8 @@
   // Gratuito, Allenamento, Allenamento + Nutrizione, Nutrizione
   var rows = [
     ['Numero di clienti', '1', 'Da 50 in su', 'Da 50 in su', 'Da 50 in su'], ['Clienti, progressi, foto e documenti', 1, 1, 1, 1], ['Agenda personale e registro dei pagamenti', 1, 1, 1, 1],
-    ['App per i tuoi clienti', 1, 1, 1, 1], ['Schede di allenamento', '1 modello', 1, 1, 0], ['Calendario delle lezioni', 1, 1, 1, 0], ['Piani alimentari', '1 modello', 0, 1, 1],
-    ['Controlli in studio', 1, 1, 1, 1], ['Questionari personalizzati', 0, 1, 1, 1]
+    ['App per i tuoi clienti', 1, 1, 1, 1], ['Schede di allenamento', 1, 1, 1, 0], ['Calendario delle lezioni', 1, 1, 1, 0], ['Piani alimentari', 1, 0, 1, 1],
+    ['Controlli in studio', 1, 1, 1, 1], ['Questionari personalizzati', 1, 1, 1, 1]
   ];
   var radio = function (name, value, label, on) { return '<label><input type="radio" name="' + name + '" value="' + value + '"' + (on ? ' checked' : '') + '><span>' + label + '</span></label>'; };
   var list = document.querySelector('[data-plan-list]');

@@ -49,7 +49,8 @@
       detail(current.trial ? 'Prova gratuita fino al' : current.paid ? 'Pagato fino al' : 'Valido fino al', current.endsAt ? date(current.endsAt) : 'Senza scadenza');
     }
     if (trainer) detail('Clienti', data.clientLimit === null ? data.clients + ', senza limite' : data.clients + ' su ' + data.clientLimit);
-    if (current && current.paid) action('Gestisci o disdici', true, manage);
+    if (current && current.provider === 'APPLE') detail('Per cambiare o disdire', 'iPhone: Impostazioni, il tuo nome, Abbonamenti');
+    else if (current && current.paid) action('Gestisci o disdici', true, manage);
     else if (trainer && !data.dedicated) action(current ? 'Vedi i piani' : 'Scegli un piano', true, '../piani/#clienti=' + data.clients);
     if (!trainer && data.hasTrainer) detail('Il tuo Trainer', 'Sei già seguito: non devi pagare nulla');
     else if (!trainer && !current) action('Scopri Plus', true, '../plus/');

@@ -120,7 +120,7 @@
     message.textContent = 'Carico Plus…';
     api.call('billing-plans', { plus: true }).then(function (data) {
       if (data.hasTrainer) lock('Sei già seguito da un Trainer.', 'Le funzioni di Allenami sono comprese: non devi pagare nulla.');
-      else if (data.subscribed) lock('Hai già Plus.', 'Puoi cambiare carta, cambiare piano o disdire dalla tua area personale.');
+      else if (data.subscribed) lock('Hai già Plus.', 'Trovi scadenza e disdetta nella tua area personale.');
       else { message.textContent = cancelled ? 'Pagamento annullato: non ti è stato addebitato nulla.' : ''; render(data); }
     }).catch(function (error) { lock(error.status === 401 ? 'Accedi di nuovo.' : 'Non posso mostrarti Plus.', error.message, error.status === 401); });
   }
