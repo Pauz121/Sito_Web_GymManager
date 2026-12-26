@@ -8,12 +8,13 @@ import { siteFeatures } from './site-config.mjs';
 
 export { routes };
 if (desktopFeatures.some(feature => !/^[a-z0-9-]+$/.test(feature.slug)) || new Set(desktopFeatures.map(feature => feature.slug)).size !== desktopFeatures.length) throw new Error('Unsafe or duplicate Desktop slug');
-export const sourcePages = ['index.html', 'funzionalita.html', 'download.html', 'privacy/index.html', 'support/index.html', 'termini/index.html', 'cookie/index.html', 'elimina-account/index.html'];
+export const sourcePages = ['index.html', 'funzionalita.html', 'download.html', 'piani.html', 'account.html', 'privacy/index.html', 'support/index.html', 'termini/index.html', 'cookie/index.html', 'elimina-account/index.html'];
 export const canonicalPages = routes.map(route => route.path);
 export const legacyTargets = new Map([
   ['funzionalita.html', 'desktop/index.html'], ['download.html', 'download/index.html'],
   ...desktopFeatures.map(feature => [`desktop/${feature.slug}/index.html`, `desktop/index.html#desktop-${feature.slug}`])
 ]);
+const accountPages = new Map([['piani.html', 'piani/index.html'], ['account.html', 'account/index.html']]);
 export const pages = [...canonicalPages, ...legacyTargets.keys()];
 export const mainOf = source => {
   const main = source.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
@@ -26,7 +27,7 @@ function rebase(html, sourcePage, outputPage) {
     if (/^(?:[a-z][\w+.-]*:|\/\/|#)/i.test(value)) return attribute;
     const [path, hash] = value.split('#');
     const resolved = posix.normalize(posix.join(posix.dirname(sourcePage), path)) + (path.endsWith('/') ? 'index.html' : '');
-    let target = legacyTargets.get(resolved) || resolved;
+    let target = legacyTargets.get(resolved) || accountPages.get(resolved) || resolved;
     if (resolved === 'index.html' && hash === 'desktop') target = 'desktop/index.html';
     else if (resolved === 'funzionalita.html' && hash) target += '#feature-' + hash;
     else if (hash) target += '#' + hash;
@@ -87,6 +88,8 @@ export async function renderSitePages(root) {
     ['desktop', `<header class="section section--compact"><div class="container section-heading"><h1>Allenami Desktop, nel lavoro di ogni giorno.</h1><p>Esplora il gestionale per Windows e Mac, area per area. Schermate reali con dati inventati e spiegazioni pratiche, senza un manuale tecnico.</p></div></header>${renderDesktopOverview(featureExtras(sources.get('funzionalita.html')))}`],
     ['trainer', trainerPage(trainer)],
     ['client', clientPage(renderHomeClient())],
+    ['plans', mainOf(sources.get('piani.html'))],
+    ['account', mainOf(sources.get('account.html'))],
     ['download', mainOf(sources.get('download.html'))],
     ['privacy', mainOf(sources.get('privacy/index.html'))],
     ['support', mainOf(sources.get('support/index.html'))],
@@ -94,10 +97,10 @@ export async function renderSitePages(root) {
     ['cookie', mainOf(sources.get('cookie/index.html'))],
     ['delete', mainOf(sources.get('elimina-account/index.html'))]
   ]);
-  const original = { home: 'index.html', desktop: 'index.html', trainer: 'index.html', client: 'index.html', download: 'download.html', privacy: 'privacy/index.html', support: 'support/index.html', terms: 'termini/index.html', cookie: 'cookie/index.html', delete: 'elimina-account/index.html' };
+  const original = { home: 'index.html', desktop: 'index.html', trainer: 'index.html', client: 'index.html', plans: 'piani.html', account: 'account.html', download: 'download.html', privacy: 'privacy/index.html', support: 'support/index.html', terms: 'termini/index.html', cookie: 'cookie/index.html', delete: 'elimina-account/index.html' };
   const documents = new Map(routes.map(route => [route.path,renderLayout(route,rebase(content.get(route.key),original[route.key],route.path))]));
   for (const [path,target] of legacyTargets) documents.set(path,redirectPage(path,target));
   documents.set('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${absoluteUrl('sitemap.xml')}\n`);
-  documents.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${routes.map(route => `  <url><loc>${absoluteUrl(route.path)}</loc></url>`).join('\n')}\n</urlset>\n`);
+  documents.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${routes.filter(route => !route.private).map(route => `  <url><loc>${absoluteUrl(route.path)}</loc></url>`).join('\n')}\n</urlset>\n`);
   return documents;
 }

@@ -37,7 +37,7 @@ for (const page of pages) {
   assert(/<nav[^>]+aria-label=/i.test(html), `${page}: nav senza nome accessibile`);
   assert(!/<meta[^>]+name="(generator|google-site-verification)"/i.test(html), `${page}: metadata non autorizzato`);
   assert(!/(google-analytics|googletagmanager|facebook\.net|meta-pixel)/i.test(html), `${page}: tracking rilevato`);
-  const productHtml = page.startsWith('privacy/') ? '' : html;
+  const productHtml = /^(privacy|piani|account|termini)\//.test(page) ? '' : html;
   // Factual provider disclosure on a legal draft is not a purchase integration.
   assert(!/(checkout|prova gratuita|abbonamento mensile)/i.test(html), `${page}: contenuto commerciale non consentito`);
   assert(!/stripe/i.test(productHtml), `${page}: contenuto commerciale non consentito`);

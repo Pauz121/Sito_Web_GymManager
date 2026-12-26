@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><title>Allenami</title></head><body>
+<main id="contenuto">
+  <section class="section section--compact"><div class="container account">
+    <div class="account-card" data-account-login>
+      <h1>Accedi al tuo account</h1><p>Usa la stessa email, o lo stesso nome utente, dell’app e del gestionale.</p>
+      <form data-login-form novalidate>
+        <label class="account-field"><span>Email o nome utente</span><input name="identifier" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="254" required></label>
+        <label class="account-field"><span>Password</span><input name="password" type="password" autocomplete="current-password" maxlength="256" required></label>
+        <p class="account-error" data-login-error role="alert"></p>
+        <button class="button button--primary" type="submit">Accedi</button>
+      </form>
+      <p class="account-help">Password dimenticata? Recuperala dall’app o dal gestionale, nella schermata di accesso. Non hai un account Trainer? Crealo dal <a href="download.html">gestionale</a>.</p>
+      <noscript><p class="account-error">Per accedere serve JavaScript attivo.</p></noscript>
+    </div>
+    <div class="account-home" data-account-home hidden>
+      <header><div><h2 tabindex="-1" data-account-name></h2><p data-account-email></p></div><button class="button button--secondary" type="button" data-logout>Esci</button></header>
+      <p class="plan-ready" data-account-notice role="status" hidden></p>
+      <section class="account-card" aria-labelledby="abbonamento-titolo"><h3 id="abbonamento-titolo">Il tuo abbonamento</h3>
+        <p class="account-plan" data-account-plan></p><dl data-account-details></dl><div class="account-actions" data-account-actions></div>
+        <p class="account-error" data-account-error role="alert"></p></section>
+    </div>
+    <p class="account-loading" data-account-loading role="status" hidden>Caricamento…</p>
+  </div></section>
+</main>
+</body></html>

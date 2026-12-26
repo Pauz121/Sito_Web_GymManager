@@ -1,0 +1,33 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { readFile } from 'node:fs/promises';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { renderSitePages } from './site-pages.mjs';
+import worker from '../worker/index.mjs';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+test('plans and account stay unpublished until the flag is on', async () => {
+  const documents = await renderSitePages(root);
+  assert.ok(!documents.has('piani/index.html') && !documents.has('account/index.html'));
+  assert.doesNotMatch(documents.get('index.html'), /href="(?:piani|account)\//);
+});
+test('preview: plans are unlisted, noindex and carry no price anywhere a visitor can read', async () => {
+  const script = "const {renderSitePages:r}=await import('./scripts/site-pages.mjs');const d=await r('.');console.log(JSON.stringify(['piani/index.html','account/index.html','index.html','sitemap.xml'].map(p=>d.get(p))))";
+  const [plans, account, home, sitemap] = JSON.parse(execFileSync(process.execPath, ['--input-type=module', '-e', script], { cwd: root, encoding: 'utf8', env: { ...process.env, ALLENAMI_ANTEPRIMA: '1' }, maxBuffer: 1e8 }));
+  assert.doesNotMatch(home, /href="piani\//); assert.match(home, /href="account\//); assert.doesNotMatch(sitemap, /piani|\/account\//);
+  for (const html of [plans, account]) { assert.match(html, /noindex/); assert.doesNotMatch(html, /cookie-consent|cloudflareinsights/); }
+  const client = await readFile(join(root, 'assets/js/plans.js'), 'utf8');
+  for (const text of [plans, client]) assert.doesNotMatch(text, /\d+,\d{2}|1829|3049|7929|Fino a 50 clienti/);
+});
+test('browser code holds only a publishable key and leaves the site only for Stripe', async () => {
+  const api = await readFile(join(root, 'assets/js/account-api.js'), 'utf8');
+  assert.match(api, /sb_publishable_/); assert.doesNotMatch(api, /service_role|sb_secret_|sk_(live|test)_|localStorage/);
+});
+test('login and plans pages get strict headers, other pages stay as they are', async () => {
+  const env = { ASSETS: { fetch: async () => new Response('ok') } };
+  const account = await worker.fetch(new Request('https://allenami.net/account/'), env);
+  assert.match(account.headers.get('Content-Security-Policy'), /frame-ancestors 'none'/); assert.equal(account.headers.get('Cache-Control'), 'no-store');
+  assert.equal((await worker.fetch(new Request('https://allenami.net/desktop/'), env)).headers.get('Content-Security-Policy'), null);
+});

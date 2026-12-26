@@ -12,6 +12,14 @@ export default {
       url.port = '';
       return Response.redirect(url.toString(), 301);
     }
-    return env.ASSETS.fetch(request);
+    const response = await env.ASSETS.fetch(request);
+    if (!/^\/(?:account|piani)(?:\/|$)/.test(url.pathname)) return response;
+    // Accesso e pagamenti: solo codice nostro, mai dentro un altro sito, mai in cache.
+    const secured = new Response(response.body, response);
+    secured.headers.set('Content-Security-Policy', "default-src 'self'; connect-src 'self' https://uslkraelkdjrwqjisczz.supabase.co; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'");
+    secured.headers.set('Referrer-Policy', 'no-referrer');
+    secured.headers.set('X-Content-Type-Options', 'nosniff');
+    secured.headers.set('Cache-Control', 'no-store');
+    return secured;
   }
 };
