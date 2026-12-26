@@ -49,7 +49,7 @@
     }
     if (trainer) detail('Clienti', data.clientLimit === null ? data.clients + ', senza limite' : data.clients + ' su ' + data.clientLimit);
     if (trainer && current && current.paid) action('Gestisci o disdici', true, manage);
-    else if (trainer && !data.dedicated) action(current ? 'Vedi i piani' : 'Scegli un piano', true, '../piani/');
+    else if (trainer && !data.dedicated) action(current ? 'Vedi i piani' : 'Scegli un piano', true, '../piani/#clienti=' + data.clients);
     if (!trainer) detail('App', 'Schede, diete e progressi li trovi nell’app Allenami');
     view('home');
   }
@@ -58,7 +58,7 @@
     view('loading');
     try {
       var data = await api.call('account-overview');
-      if (plan && data.role === 'trainer' && !data.dedicated && !(data.subscription && data.subscription.paid)) { window.location.assign('../piani/#piano=' + plan); return; }
+      if (plan && data.role === 'trainer' && !data.dedicated && !(data.subscription && data.subscription.paid)) { window.location.assign('../piani/#clienti=' + data.clients + '&piano=' + plan); return; }
       render(data);
       if (focus) find('account-name').focus();
       if (paid) {
