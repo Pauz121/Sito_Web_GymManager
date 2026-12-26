@@ -73,7 +73,7 @@
       '<div><h3>Spesa totale</h3><ul class="chart" data-chart="cost"></ul><p class="plan-advice" data-advice role="status"></p></div></section>' +
       '<h2 class="plan-table-title">Gratuito e Plus a confronto</h2><div class="plan-table plan-table--two" tabindex="0" role="region" aria-label="Confronto tra gratuito e Plus"><table><thead><tr><th scope="col">Funzione</th><th scope="col">Gratuito</th><th scope="col">Plus</th></tr></thead><tbody>' +
       features.map(function (item) { return '<tr><th scope="row">' + item[1] + '</th><td>' + (item[2] ? '<span class="plan-yes">Sì</span>' : '<span class="plan-no">No</span>') + '</td><td><span class="plan-yes">Sì</span></td></tr>'; }).join('') + '</tbody></table></div>' +
-      '<p class="plan-lead plan-lead--note">Schede e diete su misura sono indicazioni generali, non un parere medico. Se un Trainer ti segue su Allenami, non devi pagare nulla.</p>';
+      '<p class="plan-lead plan-lead--note">Schede e diete su misura sono indicazioni generali, non un parere medico. Se un Trainer con un piano attivo ti segue su Allenami, non devi pagare nulla.</p>';
     var part = function (name) { return page.querySelector('[data-chart=' + name + ']'); };
     charts.draw(part('areas'), areaChart());
     var showWeeks = function () {

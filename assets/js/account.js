@@ -46,7 +46,7 @@
     if (current) {
       if (current.paid && current.billing) detail('Pagamento', current.billing === 'YEARLY' ? 'Ogni anno' : 'Ogni mese');
       if (!current.paid) detail('Origine', 'Offerto da Allenami');
-      detail(current.trial ? 'Prova gratuita fino al' : current.paid ? 'Pagato fino al' : 'Valido fino al', current.endsAt ? date(current.endsAt) : 'Senza scadenza');
+      detail(current.trial ? 'Prova gratuita fino al' : current.renews === false ? 'Scade il' : current.paid ? 'Pagato fino al' : 'Valido fino al', current.endsAt ? date(current.endsAt) : 'Senza scadenza');
     }
     if (trainer) detail('Clienti', data.clientLimit === null ? data.clients + ', senza limite' : data.clients + ' su ' + data.clientLimit);
     if (current && current.provider === 'APPLE') detail('Per cambiare o disdire', 'iPhone: Impostazioni, il tuo nome, Abbonamenti');
