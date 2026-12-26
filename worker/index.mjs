@@ -13,7 +13,7 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
     const response = await env.ASSETS.fetch(request);
-    if (!/^\/(?:account|piani)(?:\/|$)/.test(url.pathname)) return response;
+    if (!/^\/(?:account|piani|plus)(?:\/|$)/.test(url.pathname)) return response;
     // Accesso e pagamenti: solo codice nostro, mai dentro un altro sito, mai in cache.
     const secured = new Response(response.body, response);
     secured.headers.set('Content-Security-Policy', "default-src 'self'; connect-src 'self' https://uslkraelkdjrwqjisczz.supabase.co; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'");

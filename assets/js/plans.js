@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  var api = window.AllenamiAccount;
+  var api = window.AllenamiAccount, charts = window.AllenamiCharts, euro = charts.euro;
   var message = document.querySelector('[data-plan-message]');
   // Dal gestionale: /piani/#accesso=…&piano=… Il codice resta in memoria e sparisce subito dall'indirizzo.
   var arrival = new URLSearchParams(window.location.hash.slice(1));
@@ -26,7 +26,6 @@
     ['App per i tuoi clienti', 1, 1, 1, 1], ['Schede di allenamento', '1 modello', 1, 1, 0], ['Calendario delle lezioni', 1, 1, 1, 0], ['Piani alimentari', '1 modello', 0, 1, 1],
     ['Controlli in studio', 1, 0, 1, 1], ['Questionari personalizzati', 0, 1, 1, 1]
   ];
-  var euro = function (cents) { return new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' }).format(cents / 100); };
   var radio = function (name, value, label, on) { return '<label><input type="radio" name="' + name + '" value="' + value + '"' + (on ? ' checked' : '') + '><span>' + label + '</span></label>'; };
   var list = document.querySelector('[data-plan-list]');
   function chosen(name) { return list.querySelector('input[name=' + name + ']:checked').value; }
@@ -34,7 +33,7 @@
 
   var LIMITS = { fifty: 50, one_fifty: 150, unlimited: Infinity }, MOST = 300;
   var bestFor = function (count) { return count <= 50 ? 'fifty' : count <= 150 ? 'one_fifty' : 'unlimited'; };
-  var chartRow = function (label, width, value, on) { return '<li' + (on ? ' class="is-on"' : '') + '><span class="chart-label">' + label + '</span><span class="chart-track">' + (width ? '<i style="width:' + Math.max(width, .8).toFixed(1) + '%"></i>' : '') + '</span><strong>' + value + '</strong></li>'; };
+  var chartRow = function (label, width, value, on) { return charts.row(label, charts.part(width), value, on); };
 
   function finder() {
     var count = Math.min(Math.max(known === null ? 30 : known, 1), MOST);
@@ -53,22 +52,21 @@
     var monthly = function (scope, size) { return prices['v3_' + chosen('billing') + '_' + scope + '_' + size] / (yearly ? 12 : 1); };
     var count = Number(list.querySelector('[data-count]').value), best = bestFor(count), part = function (name) { return list.querySelector('[data-chart=' + name + ']'); };
     list.querySelector('[data-count-text]').textContent = count === MOST ? 'Più di ' + (MOST - 1) : count;
-    part('space').innerHTML = capacities.map(function (item) {
+    charts.draw(part('space'), capacities.map(function (item) {
       var limit = LIMITS[item[0]], full = count > limit;
       return chartRow(item[1], limit === Infinity ? 0 : Math.min(100, count / limit * 100), full ? 'Non basta' : limit === Infinity ? 'Sempre spazio' : Math.round(count / limit * 100) + '%', item[0] === best);
-    }).join('');
+    }).join(''));
     var left = LIMITS[best] - count, next = best === 'fifty' ? 'one_fifty' : best === 'one_fifty' ? 'unlimited' : null, tight = next && left <= LIMITS[best] * .2;
     list.querySelector('[data-advice]').textContent = best === 'unlimited' ? 'Oltre 150 clienti serve il piano Illimitati: non dovrai più pensare al limite.' :
       'Ti basta il piano ' + (best === 'fifty' ? 'Fino a 50' : 'Fino a 150') + (left ? ': ti ' + (left === 1 ? 'resta 1 posto.' : 'restano ' + left + ' posti.') : ', ma è già pieno.') +
       (tight ? ' Se pensi di crescere, ' + (next === 'one_fifty' ? 'con Fino a 150 ne avresti ' + (150 - count) : 'con Illimitati non avresti limiti') + ' per ' + euro(monthly('both', next) - monthly('both', best)) + ' in più al mese.' : '');
     var sizes = [['fifty', 50, '50 clienti'], ['one_fifty', 150, '150 clienti'], ['unlimited', 300, '300 clienti (Illimitati)']], each = sizes.map(function (size) { return monthly('both', size[0]) / size[1]; });
-    part('cost').innerHTML = sizes.map(function (size, index) { return chartRow(size[2], each[index] / each[0] * 100, euro(each[index]), size[0] === capacity); }).join('');
+    charts.draw(part('cost'), sizes.map(function (size, index) { return chartRow(size[2], each[index] / each[0] * 100, euro(each[index]), size[0] === capacity); }).join(''));
     var extra = monthly('both', 'one_fifty') - monthly('both', 'fifty');
     list.querySelector('[data-step]').textContent = 'Passare da 50 a 150 clienti costa ' + euro(extra) + ' in più al mese: ' + euro(extra / 100) + ' per ogni nuovo posto.';
     var a = monthly('workout', capacity), b = monthly('nutrition', capacity), both = monthly('both', capacity), sum = a + b;
     list.querySelector('[data-pair-caption]').textContent = capacities.find(function (item) { return item[0] === capacity; })[1] + (capacity === 'unlimited' ? '' : ' clienti') + ', costo al mese';
-    part('pair').innerHTML = '<li><span class="chart-label">Sommati</span><span class="chart-track"><i class="is-workout" style="width:' + (a / sum * 100).toFixed(1) + '%"></i><i class="is-nutrition" style="width:' + (b / sum * 100).toFixed(1) + '%"></i></span><strong>' + euro(sum) + '</strong></li>' +
-      '<li><span class="chart-label">Insieme</span><span class="chart-track"><i class="is-both" style="width:' + (both / sum * 100).toFixed(1) + '%"></i></span><strong>' + euro(both) + '</strong></li>';
+    charts.draw(part('pair'), charts.row('Sommati', charts.part(a / sum * 100, 'is-workout') + charts.part(b / sum * 100, 'is-nutrition'), euro(sum)) + charts.row('Insieme', charts.part(both / sum * 100, 'is-both'), euro(both)));
     list.querySelector('[data-pair]').textContent = 'Con Allenamento + Nutrizione risparmi ' + euro(sum - both) + ' al mese rispetto alla somma dei due.';
     scopes.forEach(function (scope) { var card = list.querySelector('[data-plan=' + scope.key + ']'); card.querySelector('[data-each]').textContent = LIMITS[capacity] === Infinity ? 'Nessun limite di clienti' : euro(monthly(scope.key, capacity) / LIMITS[capacity]) + ' al mese per cliente, a piano pieno'; });
   }

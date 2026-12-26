@@ -5,6 +5,7 @@
   var find = function (name) { return document.querySelector('[data-' + name + ']'); };
   var query = new URLSearchParams(window.location.search);
   var plan = /^v3_[a-z_]{5,60}$/.test(query.get('piano') || '') ? query.get('piano') : null;
+  var toPlus = query.get('vai') === 'plus';
   var paid = query.get('esito') === 'ok';
   if (window.location.search) window.history.replaceState(null, '', window.location.pathname);
   var scopes = { WORKOUT: 'Allenamento', NUTRITION: 'Nutrizione', BOTH: 'Allenamento + Nutrizione' };
@@ -43,14 +44,15 @@
     find('account-details').replaceChildren(); find('account-actions').replaceChildren(); find('account-error').textContent = '';
     find('account-plan').textContent = !current ? (data.dedicated ? 'Condizioni dedicate' : 'Gratuito') : trainer ? scopes[current.scope] : current.plan;
     if (current) {
-      if (trainer && current.paid) detail('Pagamento', current.billing === 'YEARLY' ? 'Ogni anno' : 'Ogni mese');
+      if (current.paid && current.billing) detail('Pagamento', current.billing === 'YEARLY' ? 'Ogni anno' : 'Ogni mese');
       if (!current.paid) detail('Origine', 'Offerto da Allenami');
-      detail(current.paid ? 'Pagato fino al' : 'Valido fino al', current.endsAt ? date(current.endsAt) : 'Senza scadenza');
+      detail(current.trial ? 'Prova gratuita fino al' : current.paid ? 'Pagato fino al' : 'Valido fino al', current.endsAt ? date(current.endsAt) : 'Senza scadenza');
     }
     if (trainer) detail('Clienti', data.clientLimit === null ? data.clients + ', senza limite' : data.clients + ' su ' + data.clientLimit);
-    if (trainer && current && current.paid) action('Gestisci o disdici', true, manage);
+    if (current && current.paid) action('Gestisci o disdici', true, manage);
     else if (trainer && !data.dedicated) action(current ? 'Vedi i piani' : 'Scegli un piano', true, '../piani/#clienti=' + data.clients);
-    if (!trainer) detail('App', 'Schede, diete e progressi li trovi nell’app Allenami');
+    if (!trainer && data.hasTrainer) detail('Il tuo Trainer', 'Sei già seguito: non devi pagare nulla');
+    else if (!trainer && !current) action('Scopri Plus', true, '../plus/');
     view('home');
   }
 
@@ -59,12 +61,13 @@
     try {
       var data = await api.call('account-overview');
       if (plan && data.role === 'trainer' && !data.dedicated && !(data.subscription && data.subscription.paid)) { window.location.assign('../piani/#clienti=' + data.clients + '&piano=' + plan); return; }
+      if (toPlus && data.role === 'client') { window.location.assign('../plus/'); return; }
       render(data);
       if (focus) find('account-name').focus();
       if (paid) {
         var active = data.subscription && data.subscription.paid;
         find('account-notice').hidden = false;
-        find('account-notice').textContent = active ? 'Pagamento riuscito: il tuo piano è attivo. Riapri il gestionale per usarlo.' : 'Pagamento ricevuto. Attiviamo il piano tra pochi secondi…';
+        find('account-notice').textContent = active ? (data.role === 'client' ? 'Fatto: il tuo Plus è attivo. Riapri l’app per usarlo.' : 'Pagamento riuscito: il tuo piano è attivo. Riapri il gestionale per usarlo.') : 'Richiesta ricevuta. Attiviamo il piano tra pochi secondi…';
         // Stripe conferma al server in qualche secondo: si ricontrolla per un minuto.
         if (!active && (open.tries = (open.tries || 0) + 1) < 15) window.setTimeout(open, 4000);
         else if (!active) find('account-notice').textContent = 'Il pagamento è in verifica. Ricarica la pagina tra qualche minuto o scrivici dal Supporto.';
