@@ -17,14 +17,14 @@
   var scopes = [
     { key: 'workout', name: 'Allenamento', lead: 'Per chi prepara schede e segue le lezioni.', features: ['Schede illimitate con progressioni settimanali', 'Analisi di volume e muscoli allenati', 'Calendario delle lezioni'] },
     { key: 'both', name: 'Allenamento + Nutrizione', lead: 'Tutto Allenami in un solo piano.', features: ['Tutto il piano Allenamento', 'Tutto il piano Nutrizione', 'Schede e diete dello stesso cliente insieme'] },
-    { key: 'nutrition', name: 'Nutrizione', lead: 'Per chi segue l’alimentazione.', features: ['Piani alimentari illimitati', 'Calorie, macronutrienti e sostituzioni', 'Controlli in studio'] }
+    { key: 'nutrition', name: 'Nutrizione', lead: 'Per chi segue l’alimentazione.', features: ['Piani alimentari illimitati', 'Calorie, macronutrienti e sostituzioni', 'Pasti seguiti dai clienti nell’app'] }
   ];
   var capacities = [['fifty', 'Fino a 50'], ['one_fifty', 'Fino a 150'], ['unlimited', 'Illimitati']];
   // Gratuito, Allenamento, Allenamento + Nutrizione, Nutrizione
   var rows = [
     ['Numero di clienti', '1', 'Da 50 in su', 'Da 50 in su', 'Da 50 in su'], ['Clienti, progressi, foto e documenti', 1, 1, 1, 1], ['Agenda personale e registro dei pagamenti', 1, 1, 1, 1],
     ['App per i tuoi clienti', 1, 1, 1, 1], ['Schede di allenamento', '1 modello', 1, 1, 0], ['Calendario delle lezioni', 1, 1, 1, 0], ['Piani alimentari', '1 modello', 0, 1, 1],
-    ['Controlli in studio', 1, 0, 1, 1], ['Questionari personalizzati', 0, 1, 1, 1]
+    ['Controlli in studio', 1, 1, 1, 1], ['Questionari personalizzati', 0, 1, 1, 1]
   ];
   var radio = function (name, value, label, on) { return '<label><input type="radio" name="' + name + '" value="' + value + '"' + (on ? ' checked' : '') + '><span>' + label + '</span></label>'; };
   var list = document.querySelector('[data-plan-list]');
