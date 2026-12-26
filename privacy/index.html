@@ -26,14 +26,14 @@
         <span class="eyebrow">Privacy Policy</span>
         <h1>I tuoi dati, spiegati in modo chiaro.</h1>
         <p>Cosa raccolgono l’app Allenami e il gestionale Allenami Desktop, perché lo fanno, con chi condividono i dati e come puoi controllarlo o cancellarlo.</p>
-        <p class="legal-meta">Ultimo aggiornamento: <time datetime="2026-12-22">22 dicembre 2026</time> · Versione 1.5</p>
+        <p class="legal-meta">Ultimo aggiornamento: <time datetime="2026-12-26">26 dicembre 2026</time> · Versione 1.6</p>
       </div>
     </div>
     <div class="container">
       <div class="summary-grid" aria-label="In breve">
         <div class="summary-card"><strong>Niente pubblicità</strong><span>Non vendiamo dati, non usiamo tracciamento pubblicitario né profilazione di marketing.</span></div>
         <div class="summary-card"><strong>Dati in Europa</strong><span>Il database dell’app è ospitato da Supabase nella regione UE (Irlanda).</span></div>
-        <div class="summary-card"><strong>Posizione solo in corsa</strong><span>Il GPS si usa solo quando avvii tu una corsa, con l’app aperta.</span></div>
+        <div class="summary-card"><strong>Posizione solo in corsa</strong><span>Il GPS si usa solo per la corsa che avvii tu, anche a telefono bloccato, e si ferma quando la termini.</span></div>
         <div class="summary-card"><strong>Cancellazione semplice</strong><span>Puoi eliminare l’account dall’app o <a href="../elimina-account/">da questa pagina web</a>.</span></div>
       </div>
       <div class="legal-layout">
@@ -80,13 +80,15 @@
           <section id="permessi">
             <h2>5. Permessi del dispositivo e dati locali</h2>
             <ul>
-              <li><strong>Posizione:</strong> richiesta solo quando avvii una corsa, e usata solo mentre l’app è in uso. Non tracciamo la posizione in background né fuori dalle corse. Puoi revocare il permesso dalle impostazioni del telefono: le altre funzioni restano disponibili.</li>
+              <li><strong>Posizione:</strong> richiesta solo quando avvii una corsa e usata solo per registrarla. Mentre la corsa è attiva, la registrazione continua anche se blocchi il telefono o passi a un’altra app: il telefono lo segnala con l’indicatore della posizione su iPhone o con una notifica fissa su Android. La posizione non viene più rilevata quando metti in pausa, salvi o scarti la corsa, e non la usiamo mai fuori dalle corse. Durante la corsa tempo, distanza e passo possono comparire sulla schermata di blocco, visibili a chi guarda il telefono. Il percorso è salvato nel tuo account e il Trainer non lo vede. Puoi revocare il permesso dalle impostazioni del telefono: le altre funzioni restano disponibili.</li>
               <li><strong>Fotocamera e foto:</strong> usate solo quando scegli di scattare o selezionare una foto dei progressi, un documento o il video di un esercizio. L’app riceve solo il file scelto. Le foto vengono ridimensionate senza i dati nascosti, come il luogo dello scatto; dai video viene tolto il luogo della ripresa. L’audio registrato nel video viene inviato insieme alle immagini.</li>
-              <li><strong>Movimento e fitness (solo iPhone):</strong> facoltativo, per mostrarti i passi della giornata. I passi restano sul telefono e non vengono inviati né a noi né al Trainer. Non li usiamo a scopo di lucro, per pubblicità o per profilazione, e non li vendiamo né li cediamo a terzi. Puoi revocare il permesso dalle impostazioni dell’iPhone.</li>
+              <li><strong>Movimento e fitness (solo iPhone):</strong> facoltativo, per mostrarti i passi della giornata. I passi restano sul telefono e, se lo usi, sul tuo Apple Watch: non vengono inviati né a noi né al Trainer. Non li usiamo a scopo di lucro, per pubblicità o per profilazione, e non li vendiamo né li cediamo a terzi. Puoi revocare il permesso dalle impostazioni dell’iPhone.</li>
+              <li><strong>Apple Watch:</strong> facoltativo. L’orologio riceve dal telefono solo ciò che serve a mostrarti allenamento in corso, recupero, corsa, passi di oggi e prossimi appuntamenti (per il Trainer: nome del Cliente e giornata della scheda), e invia al telefono i comandi che tocchi. I dati passano tra telefono e orologio senza i nostri server, e l’orologio conserva solo l’ultimo aggiornamento ricevuto.</li>
+              <li><strong>Sessione di allenamento su Apple Watch (Apple Salute / HealthKit):</strong> durante un allenamento o una corsa l’app per Apple Watch avvia una sessione di allenamento, così il recupero ti avvisa con una vibrazione anche a polso abbassato. Per questo l’orologio chiede il permesso a Salute: Allenami non legge dati di Salute e non vi salva allenamenti né altri dati. HealthKit non è usato per pubblicità o profilazione. Puoi revocare il permesso dall’app Salute: l’orologio funziona lo stesso, solo senza vibrazioni a polso abbassato.</li>
               <li><strong>Archivio sicuro del dispositivo</strong> (Portachiavi iOS / Keystore Android): conserva il token di accesso, così non devi rifare il login ogni volta.</li>
               <li><strong>Memoria locale dell’app:</strong> preferenze come il tema e alcuni dati di allenamento possono restare sul telefono. Vengono rimossi disinstallando l’app.</li>
             </ul>
-            <p>L’app non accede a contatti, microfono o dati di Apple Salute / Health Connect.</p>
+            <p>L’app non accede a contatti o microfono e non legge né scrive dati in Apple Salute o Health Connect.</p>
           </section>
           <section id="condivisione">
             <h2>6. Con chi condividiamo i dati</h2>
