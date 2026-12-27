@@ -83,6 +83,7 @@ export function applyMicrosoftStore(html, id) {
   swap("<h3>Completa l'installazione</h3><p>Segui i passaggi mostrati da Windows e attendi la conclusione.</p>", '<h3>Hai già la versione scaricata dal sito?</h3><p>Installa quella dello Store, accedi, poi disinstalla la vecchia. Clienti, schede e diete restano nel tuo account.</p>');
   swap("<h2>La versione nuova arriva senza cambiare questo sito.</h2><p>La pagina legge la release stabile più recente e propone separatamente l'installer Windows e il DMG universale Mac, quando presenti. Draft, prerelease, file di firma e metadati updater non sono installer.</p>", '<h2>Le nuove versioni arrivano da sole.</h2><p>Su Windows gli aggiornamenti li installa il Microsoft Store. Su Mac Allenami ti avvisa quando c’è una nuova versione.</p>');
   swap("<h3>Aggiornamenti dall'app</h3><p>Una volta installato, Allenami può verificare la presenza di nuove versioni attraverso il sistema di aggiornamento configurato nel client Desktop.</p>", '<h3>Aggiornamenti su Windows</h3><p>Se il Microsoft Store ha gli aggiornamenti automatici attivi, non devi fare nulla.</p>');
+  swap('<small>Versione</small>', '<small>Versione Mac</small>');
   const note = html.match(/<section class="section section--compact">\s*<div class="container">\s*<div class="section-heading reveal"><span class="eyebrow">Nota Windows<\/span>[\s\S]*?<\/section>/)?.[0];
   if (!note) throw new Error('Nota Windows non trovata');
   return html.replace(note, '');

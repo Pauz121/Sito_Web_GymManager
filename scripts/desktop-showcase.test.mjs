@@ -137,7 +137,8 @@ test('legacy relative targets remain valid under project-prefix static hosting',
     assert.ok(url.pathname.startsWith('/project/') && !url.pathname.startsWith('/project/desktop/desktop/'));
   }
 });
-test('download page alone owns installer/guide/fallback; Home only fetches version', () => {
+test('without the Store, download page alone owns installer/guide/fallback; Home only fetches version', async () => {
+  const download = (await renderSitePages(root, null)).get('download/index.html');
   assert.equal((download.match(/data-download-link/g)||[]).length,1);
   assert.equal((home.match(/data-download-link/g)||[]).length,0);
   for(const name of ['data-release-version','data-release-date','data-release-status','data-release-fallback','data-release-asset']) assert.ok(download.includes(name),name);
