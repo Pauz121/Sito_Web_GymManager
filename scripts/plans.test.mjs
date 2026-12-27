@@ -23,6 +23,13 @@ test('preview: plans are unlisted, noindex and carry no price anywhere a visitor
   // La regola di sicurezza della pagina blocca gli stili in linea: i grafici li applicano da codice.
   for (const text of scripts) assert.doesNotMatch(text, /style="/);
 });
+test('trainer plans can go online without selling Plus', async () => {
+  const script = "const {renderSitePages:r}=await import('./scripts/site-pages.mjs');const d=await r('.');console.log(JSON.stringify([d.has('piani/index.html'),d.has('plus/index.html'),d.get('account/index.html')]))";
+  const render = (preview) => JSON.parse(execFileSync(process.execPath, ['--input-type=module', '-e', script], { cwd: root, encoding: 'utf8', env: { ...process.env, ALLENAMI_ANTEPRIMA: preview }, maxBuffer: 1e8 }));
+  const [plans, plus, account] = render('trainer');
+  assert.ok(plans && !plus); assert.doesNotMatch(account, /data-plus-online/);
+  assert.match(render('1')[2], /data-plus-online/);
+});
 test('browser code holds only a publishable key and leaves the site only for Stripe', async () => {
   const api = await readFile(join(root, 'assets/js/account-api.js'), 'utf8');
   assert.match(api, /sb_publishable_/); assert.doesNotMatch(api, /service_role|sb_secret_|sk_(live|test)_|localStorage/);

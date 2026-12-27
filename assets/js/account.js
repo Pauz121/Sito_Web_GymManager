@@ -5,7 +5,8 @@
   var find = function (name) { return document.querySelector('[data-' + name + ']'); };
   var query = new URLSearchParams(window.location.search);
   var plan = /^v3_[a-z_]{5,60}$/.test(query.get('piano') || '') ? query.get('piano') : null;
-  var toPlus = query.get('vai') === 'plus';
+  var plusOnline = find('account-home').hasAttribute('data-plus-online');
+  var toPlus = plusOnline && query.get('vai') === 'plus';
   var paid = query.get('esito') === 'ok';
   if (window.location.search) window.history.replaceState(null, '', window.location.pathname);
   var scopes = { WORKOUT: 'Allenamento', NUTRITION: 'Nutrizione', BOTH: 'Allenamento + Nutrizione' };
@@ -65,7 +66,7 @@
     else if (current && current.paid) action(current.paymentFailed ? 'Aggiorna la carta' : 'Gestisci o disdici', true, manage);
     else if (trainer && !data.dedicated) action(current ? 'Vedi i piani' : 'Scegli un piano', true, '../piani/#clienti=' + data.clients);
     if (!trainer && data.hasTrainer) detail('Il tuo Trainer', 'Sei già seguito: non devi pagare nulla');
-    else if (!trainer && !current) action('Scopri Plus', true, '../plus/');
+    else if (!trainer && !current && plusOnline) action('Scopri Plus', true, '../plus/');
     view('home');
   }
 
