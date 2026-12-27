@@ -99,6 +99,12 @@ export async function renderSitePages(root, storeId = microsoftStoreId) {
   home = home.replace('<!-- TRAINER_SHOWCASE -->', renderHomeTrainer());
   home = home.replace('<!-- CLIENT_PREVIEW -->', siteFeatures.clientMarketing ? renderHomeClient() : '');
   home = home.replace('<!-- ECOSYSTEM_STORY -->', renderHomeEcosystem());
+  // Windows (Store) e Mac hanno numeri di versione diversi: in Home si dice da dove si installa, non un numero solo.
+  if (storeId) {
+    const version = '<span>Versione <b data-release-version>—</b></span>';
+    if (home.split(version).length !== 2) throw new Error('Versione in Home non trovata');
+    home = home.replace(version, '<span>Su Windows dal Microsoft Store</span>');
+  }
   const trainer = home.match(/<section[^>]+id="ios-trainer"[\s\S]*?<\/section>/)?.[0];
   if (!trainer) throw new Error('Existing Trainer section missing');
   const content = new Map([

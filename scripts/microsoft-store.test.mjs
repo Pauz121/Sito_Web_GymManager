@@ -16,4 +16,10 @@ test('with a Store id Windows opens the Microsoft Store and Mac keeps its DMG', 
   assert.match(html, /href="https:\/\/apps\.microsoft\.com\/detail\/9NABCDEFGH12\?hl=it-it&amp;gl=IT"/);
   assert.doesNotMatch(html, /data-download-link|Authenticode|file setup/); assert.match(html, /data-mac-download-link/);
 });
+test('home names the Store instead of one version number', async () => {
+  const home = async id => (await renderSitePages(root, id)).get('index.html');
+  assert.match(await home(null), /data-release-version/);
+  const store = await home('9NABCDEFGH12');
+  assert.doesNotMatch(store, /data-release-version/); assert.match(store, /Su Windows dal Microsoft Store/);
+});
 test('a malformed Store id stops the build', async () => { await assert.rejects(page('javascript:x'), /non valido/); });
