@@ -35,6 +35,16 @@
     var row = document.createElement('div'), name = document.createElement('dt'), text = document.createElement('dd');
     name.textContent = term; text.textContent = value; row.append(name, text); find('account-details').appendChild(row);
   }
+  /** Stesse regole e stesse parole del gestionale. */
+  function warning(data) {
+    var current = data.subscription, status = data.status || {}, until = status.until ? date(status.until) : '';
+    if (current && current.paymentFailed) return data.role === 'client'
+      ? 'Il rinnovo di Plus non è riuscito. Aggiorna la carta entro il ' + date(current.endsAt) + ' per non perdere le funzioni Plus.'
+      : 'Il pagamento del piano non è riuscito. Aggiorna la carta entro il ' + date(current.endsAt) + ': dopo potrai solo consultare i clienti oltre il primo.';
+    if (status.state === 'GRACE') return 'Il tuo piano è scaduto. Fino al ' + until + ' lavori ancora con tutti i clienti, poi potrai solo consultarli.';
+    if (status.state === 'READ_ONLY') return 'Il tuo piano è scaduto: i clienti oltre il primo sono in sola consultazione. I dati restano salvati.';
+    return '';
+  }
   async function manage() { api.goToStripe((await api.call('billing-portal')).url); }
 
   function render(data) {
@@ -42,15 +52,17 @@
     find('account-name').textContent = 'Ciao, ' + data.name;
     find('account-email').textContent = [data.email, trainer ? 'Trainer' : 'Cliente'].filter(Boolean).join(' · ');
     find('account-details').replaceChildren(); find('account-actions').replaceChildren(); find('account-error').textContent = '';
+    var notice = warning(data);
+    find('account-notice').hidden = !notice; find('account-notice').textContent = notice; find('account-notice').classList.toggle('is-warning', Boolean(notice));
     find('account-plan').textContent = !current ? (data.dedicated ? 'Condizioni dedicate' : 'Gratuito') : trainer ? scopes[current.scope] : current.plan;
     if (current) {
       if (current.paid && current.billing) detail('Pagamento', current.billing === 'YEARLY' ? 'Ogni anno' : 'Ogni mese');
       if (!current.paid) detail('Origine', 'Offerto da Allenami');
-      detail(current.trial ? 'Prova gratuita fino al' : current.renews === false ? 'Scade il' : current.paid ? 'Pagato fino al' : 'Valido fino al', current.endsAt ? date(current.endsAt) : 'Senza scadenza');
+      detail(current.paymentFailed ? 'Attivo fino al' : current.trial ? 'Prova gratuita fino al' : current.renews === false ? 'Scade il' : current.paid ? 'Pagato fino al' : 'Valido fino al', current.endsAt ? date(current.endsAt) : 'Senza scadenza');
     }
     if (trainer) detail('Clienti', data.clientLimit === null ? data.clients + ', senza limite' : data.clients + ' su ' + data.clientLimit);
     if (current && current.provider === 'APPLE') detail('Per cambiare o disdire', 'iPhone: Impostazioni, il tuo nome, Abbonamenti');
-    else if (current && current.paid) action('Gestisci o disdici', true, manage);
+    else if (current && current.paid) action(current.paymentFailed ? 'Aggiorna la carta' : 'Gestisci o disdici', true, manage);
     else if (trainer && !data.dedicated) action(current ? 'Vedi i piani' : 'Scegli un piano', true, '../piani/#clienti=' + data.clients);
     if (!trainer && data.hasTrainer) detail('Il tuo Trainer', 'Sei già seguito: non devi pagare nulla');
     else if (!trainer && !current) action('Scopri Plus', true, '../plus/');
@@ -67,7 +79,7 @@
       if (focus) find('account-name').focus();
       if (paid) {
         var active = data.subscription && data.subscription.paid;
-        find('account-notice').hidden = false;
+        find('account-notice').hidden = false; find('account-notice').classList.remove('is-warning');
         find('account-notice').textContent = active ? (data.role === 'client' ? 'Fatto: il tuo Plus è attivo. Riapri l’app per usarlo.' : 'Pagamento riuscito: il tuo piano è attivo. Riapri il gestionale per usarlo.') : 'Richiesta ricevuta. Attiviamo il piano tra pochi secondi…';
         // Stripe conferma al server in qualche secondo: si ricontrolla per un minuto.
         if (!active && (open.tries = (open.tries || 0) + 1) < 15) window.setTimeout(open, 4000);
@@ -85,6 +97,6 @@
     try { await api.login(form.identifier.value, form.password.value); form.reset(); await open(true); } catch (error) { find('login-error').textContent = error.message; }
     button.disabled = false;
   });
-  find('logout').addEventListener('click', function () { api.logout(); view('login'); document.querySelector('[name=identifier]').focus(); });
+  find('logout').addEventListener('click', function () { api.logout(); find('account-notice').hidden = true; view('login'); document.querySelector('[name=identifier]').focus(); });
   if (api.signedIn()) open();
 }());
