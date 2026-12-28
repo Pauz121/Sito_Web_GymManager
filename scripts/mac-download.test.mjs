@@ -71,7 +71,7 @@ for(const kind of ['draft','prerelease','metadata-only','http-error']){
   });
 }
 test('download page exposes named platform links/status and truthful Apple signing information',async()=>{
-  const pages=await renderSitePages(root);const html=pages.get('download/index.html');
+  const pages=await renderSitePages(root,null);const html=pages.get('download/index.html');
   assert.match(html,/data-download-link[^>]*aria-describedby="windows-release-status"/);
   assert.match(html,/data-mac-download-link[^>]*aria-describedby="mac-release-status"/);
   assert.match(html,/id="mac-release-status"[^>]*role="status"/);
